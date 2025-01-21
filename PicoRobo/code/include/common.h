@@ -1,0 +1,17 @@
+#ifndef __COMMON__
+#define __COMMON__
+
+#define DEBUG_START
+
+#include "pico/stdlib.h"
+#include <stdio.h>
+#include "hardware/uart.h"
+#include "hardware/irq.h"
+#include "globaldata.h"
+#include "string.h"
+#include "hardware/pwm.h"
+#include "uartinit.h"
+
+extern void initModule(void);
+
+#endif
