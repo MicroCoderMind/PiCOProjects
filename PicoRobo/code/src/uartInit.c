@@ -20,7 +20,6 @@ void sendDataOverUART(const char datatosend)
             uart_putc(UART1_ID,datatosend);
             sleep_ms(50);
         }
-    uart_putc(UART1_ID,'\n');
 
 }
 

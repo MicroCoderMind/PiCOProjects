@@ -12,18 +12,34 @@ int main(void)
 
 void initModule(void)
 {
-    int slice, channel;
+    uint slice, channel,i=0,j=0;
 	stdio_init_all();
 	gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
-    gpio_set_function(22, GPIO_FUNC_PWM);
-    slice = pwm_gpio_to_slice_num(22);
-    channel = pwm_gpio_to_channel(22);
+    gpio_set_function(25, GPIO_FUNC_PWM);
+    slice = pwm_gpio_to_slice_num(25);
+    channel = pwm_gpio_to_channel(25);
+pwm_set_enabled(slice,1);
 while(1)
 {
-    sendDataOverUART(slice);
-    sendDataOverUART(channel);
+if (i%2 == 0)
+{
+pwm_set_wrap(slice,10);
+for (j=0;j<10;j++)
+{
+pwm_set_gpio_level(25,j);
+sleep_ms(70);
 }
-	initUart();
-	initUartDebug();
+}
+else
+{
+pwm_set_wrap(slice,10);
+for (j=10;j>0;j--)
+{
+pwm_set_gpio_level(25,j);
+sleep_ms(70);
+}
+}
+i++;
+}
 }
