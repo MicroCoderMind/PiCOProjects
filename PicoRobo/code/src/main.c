@@ -28,7 +28,7 @@ pwm_set_wrap(slice,10);
 for (j=0;j<10;j++)
 {
 pwm_set_gpio_level(25,j);
-sleep_ms(70);
+sleep_ms(80);
 }
 }
 else
@@ -37,7 +37,7 @@ pwm_set_wrap(slice,10);
 for (j=10;j>0;j--)
 {
 pwm_set_gpio_level(25,j);
-sleep_ms(70);
+sleep_ms(80);
 }
 }
 i++;
