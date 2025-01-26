@@ -31,6 +31,27 @@
 #define UART2_TX_PIN 4
 #define UART2_RX_PIN 5
 
+//Motor driving pins
+#define MOTOR_LF 10
+#define MOTOR_LF_CHAN 0
+#define MOTOR_LR 11
+#define MOTOR_LR_CHAN 1
+#define MOTOR_RF 12
+#define MOTOR_RF_CHAN 0
+#define MOTOR_RR 13
+#define MOTOR_RR_CHAN 1
+
+#define MOTOR_L_SLICE 5
+#define MOTOR_R_SLICE 6
+
+#define PWM_MASK 32
+
+#define NORMAL_CAPA 7
+#define FULL_CAPA 10
+#define CAPA_JUMP 0.5
+#define MOTOR_OFF 0
+
+extern uint MOTOR_RUNNING_CAPA;
 extern const uint LED_PIN;
 
 #endif

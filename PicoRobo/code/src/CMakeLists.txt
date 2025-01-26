@@ -3,6 +3,7 @@ add_executable(${NAME}
         initialization.c
         transfer.c
         interrupts.c
+        motion.c
         )
 
 # Pull in our pico_stdlib which pulls in commonly used features

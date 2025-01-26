@@ -6,7 +6,8 @@
 	],
 	"settings": {
 		"files.associations": {
-			"common.h": "c"
+			"common.h": "c",
+			"initialization.h": "c"
 		}
 	}
 }

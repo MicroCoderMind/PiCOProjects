@@ -3,7 +3,7 @@
 #undef DEBUG_START
 
 const uint LED_PIN = 25;
-
+uint MOTOR_RUNNING_CAPA = 0;
 
 int main(void)
 {
@@ -12,34 +12,21 @@ int main(void)
 
 void initModule(void)
 {
-    uint slice, channel,i=0,j=0;
-	stdio_init_all();
+    initPWM();
+    initUart();
+    initUartDebug();
 	gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
-    gpio_set_function(25, GPIO_FUNC_PWM);
-    slice = pwm_gpio_to_slice_num(25);
-    channel = pwm_gpio_to_channel(25);
-pwm_set_enabled(slice,1);
-while(1)
-{
-if (i%2 == 0)
-{
-pwm_set_wrap(slice,10);
-for (j=0;j<10;j++)
-{
-pwm_set_gpio_level(25,j);
-sleep_ms(80);
-}
-}
-else
-{
-pwm_set_wrap(slice,10);
-for (j=10;j>0;j--)
-{
-pwm_set_gpio_level(25,j);
-sleep_ms(80);
-}
-}
-i++;
-}
+    gpio_put(LED_PIN, 1);
+    while(1)
+    {
+        startMotors();
+        sleep_ms(3000);
+        stopMotors();
+        sleep_ms(3000);
+        startMotors();
+        sleep_ms(3000);
+        EmergencyBrakes();
+        sleep_ms(3000);
+    }
 }

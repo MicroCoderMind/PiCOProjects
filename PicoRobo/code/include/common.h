@@ -11,7 +11,10 @@
 #include "string.h"
 #include "hardware/pwm.h"
 #include "initialization.h"
+#include "transfer.h"
+#include "motion.h"
 
 extern void initModule(void);
+extern void initPWM(void);
 
 #endif

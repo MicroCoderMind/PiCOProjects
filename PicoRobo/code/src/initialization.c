@@ -30,3 +30,15 @@ void initUartDebug(void)
     irq_set_enabled(UART1_IRQ, true);
     uart_set_irq_enables(UART2_ID, true, false);
 }
+
+void initPWM(void)
+{
+    gpio_set_function(MOTOR_LF, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_LR, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_RF, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_RR, GPIO_FUNC_PWM);
+    pwm_set_enabled(MOTOR_L_SLICE,1);
+    pwm_set_enabled(MOTOR_R_SLICE,1);
+    pwm_set_wrap(MOTOR_L_SLICE,10);
+    pwm_set_wrap(MOTOR_R_SLICE,10);
+}
