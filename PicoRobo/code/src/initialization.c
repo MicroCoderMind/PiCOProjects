@@ -1,37 +1,7 @@
-
 #include "../include/common.h"
 
-
-void uartInterruptHandler(void) {
-    int chars_rxed = 0;
-    char temp;
-    while (uart_is_readable(UART1_ID)) {};
-}
-
-void uartDebugInterruptHandler(void) {
-    int chars_rxed = 0;
-    while (uart_is_readable(UART2_ID)) {}
-}
-
-void sendDataOverUART(const char datatosend)
-{
-        if (uart_is_writable(UART1_ID))
-        {
-            uart_putc(UART1_ID,datatosend);
-            sleep_ms(50);
-        }
-
-}
-
-void sendDataOverDebug(const int datatosend)
-{
-        if (uart_is_writable(UART2_ID))
-        {
-            uart_putc(UART1_ID,datatosend);
-            sleep_ms(50);
-        }
-    uart_putc(UART1_ID,'\n');
-}
+extern void uartDebugInterruptHandler(void);
+extern void uartInterruptHandler(void);
 
 void initUart(void)
 {
