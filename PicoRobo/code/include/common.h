@@ -15,6 +15,5 @@
 #include "motion.h"
 
 extern void initModule(void);
-extern void initPWM(void);
 
 #endif
