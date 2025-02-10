@@ -31,7 +31,7 @@ void initModule(void)
             if (MOTOR_DES_FUNC == 'f' || MOTOR_DES_FUNC == 'F')
             {
                 startMotors();
-                gpio_put(LED_PIN, ON);
+                //gpio_put(LED_PIN, ON);
                 MOTOR_CURR_FUNC = 'F';
                 sendDataOverBT("Success");
             }
@@ -44,7 +44,7 @@ void initModule(void)
             else if (MOTOR_DES_FUNC == 's' || MOTOR_DES_FUNC == 'S')
             {
                 stopMotors();
-                gpio_put(LED_PIN, OFF);
+                //gpio_put(LED_PIN, OFF);
                 MOTOR_CURR_FUNC = 'S';
                 sendDataOverBT("Success");
             }
@@ -71,7 +71,7 @@ void initModule(void)
                 sendDataOverBT("Unknown command, Try Again!!\n");
                 sendDataOverBT("Failed");
             }
-            DATAINBUFFER == OFF;
+            DATAINBUFFER = OFF;
             MOTOR_DES_FUNC = '\0';
         }
         sleep_ms(50);

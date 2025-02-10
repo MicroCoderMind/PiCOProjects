@@ -33,11 +33,16 @@
 #define UART2_TX_PIN 4
 #define UART2_RX_PIN 5
 
-#define MOTOR_L_SLICE 5
-#define MOTOR_R_SLICE 6
+#define MOTOR_L_SLICE pwm_gpio_to_slice_num(MOTOR_L_EN)
+#define MOTOR_R_SLICE pwm_gpio_to_slice_num(MOTOR_R_EN)
+#define LED_SLICE pwm_gpio_to_slice_num(LED_PIN)
+
+#define MOTOR_L_CHANNEL pwm_gpio_to_channel(MOTOR_L_EN)
+#define MOTOR_R_CHANNEL pwm_gpio_to_channel(MOTOR_R_EN)
+#define LED_CHANNEL pwm_gpio_to_channel(LED_PIN)
 
 #define MOTOR_L_EN 10
-#define MOTOR_R_EN 12
+#define MOTOR_R_EN 14
 
 #define MOTOR_L_FWD 21
 #define MOTOR_L_BWD 20
@@ -46,7 +51,7 @@
 
 #define PWM_MASK 32
 
-#define NORMAL_CAPA 7
+#define NORMAL_CAPA 10
 #define FULL_CAPA 10
 #define CAPA_JUMP 0.5
 #define MOTOR_OFF 0

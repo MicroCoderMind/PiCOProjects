@@ -7,8 +7,6 @@ void startMotors(void)
     {
         stopMotors();
         MOTOR_RUNNING_CAPA = NORMAL_CAPA;
-        pwm_set_wrap(MOTOR_L_SLICE,10);
-        pwm_set_wrap(MOTOR_R_SLICE,10);
         gpio_put(MOTOR_R_FWD,ON);
         gpio_put(MOTOR_L_FWD,ON);
         gpio_put(MOTOR_L_BWD,OFF);
@@ -46,8 +44,6 @@ void turnRight(void)
         stopMotors();
         emergencyBrakes();
         MOTOR_RUNNING_CAPA = NORMAL_CAPA;
-        pwm_set_wrap(MOTOR_L_SLICE,10);
-        pwm_set_wrap(MOTOR_R_SLICE,10);
         gpio_put(MOTOR_L_FWD,ON);
         gpio_put(MOTOR_L_BWD,OFF);
         gpio_put(MOTOR_R_FWD,OFF);
@@ -71,8 +67,6 @@ void turnLeft(void)
         stopMotors();
         emergencyBrakes();
         MOTOR_RUNNING_CAPA = NORMAL_CAPA;
-        pwm_set_wrap(MOTOR_L_SLICE,10);
-        pwm_set_wrap(MOTOR_R_SLICE,10);
         gpio_put(MOTOR_L_FWD,OFF);
         gpio_put(MOTOR_L_BWD,ON);
         gpio_put(MOTOR_R_FWD,ON);
@@ -95,8 +89,6 @@ void reverseMotors(void)
     {
         stopMotors();
         MOTOR_RUNNING_CAPA = NORMAL_CAPA;
-        pwm_set_wrap(MOTOR_L_SLICE,10);
-        pwm_set_wrap(MOTOR_R_SLICE,10);
         gpio_put(MOTOR_L_FWD,OFF);
         gpio_put(MOTOR_L_BWD,ON);
         gpio_put(MOTOR_R_FWD,OFF);
@@ -114,7 +106,7 @@ void reverseMotors(void)
 
 void emergencyBrakes(void)
 {
-    updateMotorSpeed(MOTOR_OFF,MOTOR_OFF);
+    updateMotorSpeed(MOTOR_OFF);
     gpio_put(MOTOR_L_FWD,OFF);
     gpio_put(MOTOR_L_BWD,OFF);
     gpio_put(MOTOR_R_FWD,OFF);
@@ -124,7 +116,8 @@ void emergencyBrakes(void)
 
 void updateMotorSpeed(int level)
 {
-    pwm_set_gpio_level(MOTOR_L_EN,levelL);
-    pwm_set_gpio_level(MOTOR_R_EN,levelR);
-    sleep_ms(200);
+    pwm_set_chan_level(MOTOR_L_SLICE, MOTOR_L_CHANNEL, level);
+    pwm_set_chan_level(MOTOR_R_SLICE, MOTOR_R_CHANNEL, level);
+    pwm_set_chan_level(LED_SLICE, LED_CHANNEL, level);
+    sleep_ms(100);
 }
