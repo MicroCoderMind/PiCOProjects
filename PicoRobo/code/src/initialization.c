@@ -38,7 +38,7 @@ void initUart(void)
     uart_set_irq_enables(UART1_ID, true, false);
 }
 
-void initBTDebug(void)
+void initUartBT(void)
 {
     uart_init(uart1, 2400);
     gpio_set_function(UART2_TX_PIN, UART_FUNCSEL_NUM(UART2_ID, UART2_TX_PIN));

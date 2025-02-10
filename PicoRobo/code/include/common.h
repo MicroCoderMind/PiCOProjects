@@ -11,6 +11,7 @@
 #include "string.h"
 #include "hardware/pwm.h"
 #include "initialization.h"
+#include "interrupts.h"
 #include "transfer.h"
 #include "motion.h"
 

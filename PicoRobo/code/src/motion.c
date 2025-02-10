@@ -122,7 +122,7 @@ void emergencyBrakes(void)
     MOTOR_RUNNING_CAPA = MOTOR_OFF;
 }
 
-void updateMotorSpeed(int level)
+void updateMotorSpeed(int levelL, int levelR)
 {
     pwm_set_gpio_level(MOTOR_L_EN,levelL);
     pwm_set_gpio_level(MOTOR_R_EN,levelR);

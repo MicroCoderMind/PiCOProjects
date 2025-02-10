@@ -1,6 +1,6 @@
 #include "../include/common.h"
 
-#if defned (__DEBUG__)
+#if defined (__DEBUG__)
 void uartInterruptHandler(void) {
     int chars_rxed = 0;
     char temp;

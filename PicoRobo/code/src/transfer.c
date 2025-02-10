@@ -1,6 +1,6 @@
 #include "../include/common.h"
 
-void sendDataOverUART(const char datatosend *)
+void sendDataOverUART(const char * datatosend)
 {
     uint i;
     if (uart_is_writable(UART1_ID))
@@ -13,7 +13,7 @@ void sendDataOverUART(const char datatosend *)
     }
 }
 
-void sendDataOverBT(const char datatosend *)
+void sendDataOverBT(const char * datatosend)
 {
     uint i;
     if (uart_is_writable(UART2_ID))

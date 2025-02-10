@@ -36,8 +36,6 @@
 #define MOTOR_L_SLICE 5
 #define MOTOR_R_SLICE 6
 
-
-#define LED_PIN 17
 #define MOTOR_L_EN 10
 #define MOTOR_R_EN 12
 
