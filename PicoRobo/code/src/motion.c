@@ -15,7 +15,7 @@ void startMotors(void)
         gpio_put(MOTOR_R_BWD,OFF);
         for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
         {
-            updateMotorSpeed(level,level);
+            updateMotorSpeed(level);
         }
     }
     else
@@ -29,7 +29,7 @@ void stopMotors(void)
     int level;
     for (level=MOTOR_RUNNING_CAPA;level>=0;level--)
     {
-        updateMotorSpeed(level, level);
+        updateMotorSpeed(level);
     }
     gpio_put(MOTOR_L_FWD,OFF);
     gpio_put(MOTOR_L_BWD,OFF);
@@ -54,7 +54,7 @@ void turnRight(void)
         gpio_put(MOTOR_R_BWD,ON);
         for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
         {
-            updateMotorSpeed(level,level);
+            updateMotorSpeed(level);
         }
     }
     else
@@ -79,7 +79,7 @@ void turnLeft(void)
         gpio_put(MOTOR_R_BWD,OFF);
         for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
         {
-            updateMotorSpeed(level,level);
+            updateMotorSpeed(level);
         }
     }
     else
@@ -103,7 +103,7 @@ void reverseMotors(void)
         gpio_put(MOTOR_R_BWD,ON);
         for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
         {
-            updateMotorSpeed(level,level);
+            updateMotorSpeed(level);
         }
     }
     else
@@ -122,7 +122,7 @@ void emergencyBrakes(void)
     MOTOR_RUNNING_CAPA = MOTOR_OFF;
 }
 
-void updateMotorSpeed(int levelL, int levelR)
+void updateMotorSpeed(int level)
 {
     pwm_set_gpio_level(MOTOR_L_EN,levelL);
     pwm_set_gpio_level(MOTOR_R_EN,levelR);
