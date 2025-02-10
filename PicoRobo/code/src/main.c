@@ -3,14 +3,11 @@
 #undef DEBUG_START
 
 uint MOTOR_RUNNING_CAPA = 0;
-<<<<<<< Updated upstream
-=======
 volatile char MOTOR_DES_FUNC = '\0';
 char MOTOR_CURR_FUNC = '\0';
 volatile int DATAINBUFFER = OFF;
 int LED_STATUS = OFF;
 char temp = '\0';
->>>>>>> Stashed changes
 
 int main(void)
 {
@@ -22,22 +19,6 @@ void initModule(void)
     initMisc();
     initPWM();
     initUart();
-<<<<<<< Updated upstream
-    initUartDebug();
-	gpio_init(LED_PIN);
-    gpio_set_dir(LED_PIN, GPIO_OUT);
-    gpio_put(LED_PIN, 1);
-    while(1)
-    {
-        startMotors();
-        sleep_ms(3000);
-        stopMotors();
-        sleep_ms(3000);
-        startMotors();
-        sleep_ms(3000);
-        EmergencyBrakes();
-        sleep_ms(3000);
-=======
     initUartBT();
     gpio_put(LED_PIN, ON);
     sleep_ms(5000);
@@ -94,6 +75,5 @@ void initModule(void)
             MOTOR_DES_FUNC = '\0';
         }
         sleep_ms(50);
->>>>>>> Stashed changes
     }
 }

@@ -1,7 +1,7 @@
 #ifndef __COMMON__
 #define __COMMON__
 
-#define DEBUG_START
+#define __FUNCTION__
 
 #include "pico/stdlib.h"
 #include <stdio.h>

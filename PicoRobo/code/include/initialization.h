@@ -4,6 +4,6 @@
 extern void initMisc(void);
 extern void initPWM(void);
 extern void initUart(void);
-extern void initUartDebug(void);
+extern void initUartBT(void);
 
 #endif

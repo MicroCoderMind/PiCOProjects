@@ -1,7 +1,7 @@
 #ifndef __INTERRUPTS__
 #define __INTERRUPTS__
 
-extern void uartDebugInterruptHandler(void);
+extern void uartBTInterruptHandler(void);
 extern void uartInterruptHandler(void);
 
 #endif

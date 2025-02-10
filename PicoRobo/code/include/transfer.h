@@ -2,6 +2,6 @@
 #define __TRANSFERS__
 
 extern void sendDataOverUART(const char );
-extern void sendDataOverDebug(const int);
+extern void sendDataOverBT(const int);
 
 #endif

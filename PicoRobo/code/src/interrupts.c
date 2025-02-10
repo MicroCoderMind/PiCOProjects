@@ -1,17 +1,12 @@
 #include "../include/common.h"
 
+#if defned (__DEBUG__)
 void uartInterruptHandler(void) {
     int chars_rxed = 0;
     char temp;
     while (uart_is_readable(UART1_ID)) {};
 }
 
-<<<<<<< Updated upstream
-void uartDebugInterruptHandler(void) {
-    int chars_rxed = 0;
-    while (uart_is_readable(UART2_ID)) {}
-}
-=======
 void uartBTInterruptHandler(void)
 {
     char temp;
@@ -55,4 +50,3 @@ void uartBTInterruptHandler(void)
     }
 }
 #endif
->>>>>>> Stashed changes

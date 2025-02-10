@@ -20,9 +20,11 @@
 #define UART1_ID uart0
 #define UART2_ID uart1
 #define BAUD_RATE 115200
+#define BAUD_RATE_BT_DEBUG 38400
 #define DATA_BITS 8
 #define STOP_BITS 1
-#define PARITY    UART_PARITY_NONE
+#define PARITY UART_PARITY_NONE
+#define LED_PIN 25
 // We are using pins 0 and 1, but see the GPIO function select table in the
 // datasheet for information on which other pins can be used.
 #define UART1_TX_PIN 0
@@ -52,15 +54,11 @@
 #define MOTOR_OFF 0
 
 extern uint MOTOR_RUNNING_CAPA;
-<<<<<<< Updated upstream
-extern const uint LED_PIN;
-=======
 extern volatile char MOTOR_DES_FUNC;
 extern char MOTOR_CURR_FUNC;
 
 extern volatile int DATAINBUFFER;
 extern int LED_STATUS;
->>>>>>> Stashed changes
 
 #endif
 /********************************End of File*******************************/
