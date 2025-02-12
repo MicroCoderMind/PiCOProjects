@@ -18,22 +18,29 @@ void startMotors(void)
     }
     else
     {
-        //Do nothing, Motors are already running in forward direction
+        sendDataOverBT("Already Moving Forward\n\r");
     }
 }
 
 void stopMotors(void)
 {
     int level;
-    for (level=MOTOR_RUNNING_CAPA;level>=0;level--)
+    if (MOTOR_CURR_FUNC != 'S')
     {
-        updateMotorSpeed(level);
+        for (level=MOTOR_RUNNING_CAPA;level>=0;level--)
+        {
+            updateMotorSpeed(level);
+        }
+        gpio_put(MOTOR_L_FWD,OFF);
+        gpio_put(MOTOR_L_BWD,OFF);
+        gpio_put(MOTOR_R_FWD,OFF);
+        gpio_put(MOTOR_R_BWD,OFF);
+        MOTOR_RUNNING_CAPA = MOTOR_OFF;
     }
-    gpio_put(MOTOR_L_FWD,OFF);
-    gpio_put(MOTOR_L_BWD,OFF);
-    gpio_put(MOTOR_R_FWD,OFF);
-    gpio_put(MOTOR_R_BWD,OFF);
-    MOTOR_RUNNING_CAPA = MOTOR_OFF;
+    else
+    {
+        sendDataOverBT("Already Stopped\n\r");
+    }
 }
 
 void turnRight(void)
@@ -42,7 +49,6 @@ void turnRight(void)
     if (MOTOR_CURR_FUNC != 'R')
     {
         stopMotors();
-        emergencyBrakes();
         MOTOR_RUNNING_CAPA = NORMAL_CAPA;
         gpio_put(MOTOR_L_FWD,ON);
         gpio_put(MOTOR_L_BWD,OFF);
@@ -55,7 +61,7 @@ void turnRight(void)
     }
     else
     {
-        //Do nothing, Motors are already turning in right direction
+        sendDataOverBT("Already Turning Right\n\r");
     }
 }
 
@@ -65,7 +71,6 @@ void turnLeft(void)
     if (MOTOR_CURR_FUNC != 'L')
     {
         stopMotors();
-        emergencyBrakes();
         MOTOR_RUNNING_CAPA = NORMAL_CAPA;
         gpio_put(MOTOR_L_FWD,OFF);
         gpio_put(MOTOR_L_BWD,ON);
@@ -78,7 +83,7 @@ void turnLeft(void)
     }
     else
     {
-        //Do nothing, Motors are already turning in left direction
+        sendDataOverBT("Already Turning Left\n\r");
     }
 }
 
@@ -100,18 +105,25 @@ void reverseMotors(void)
     }
     else
     {
-        //Do nothing, Motors are already running in reverse direction
+        sendDataOverBT("Already Moving Backward\n\r");
     }
 }
 
 void emergencyBrakes(void)
 {
-    updateMotorSpeed(MOTOR_OFF);
-    gpio_put(MOTOR_L_FWD,OFF);
-    gpio_put(MOTOR_L_BWD,OFF);
-    gpio_put(MOTOR_R_FWD,OFF);
-    gpio_put(MOTOR_R_BWD,OFF);
-    MOTOR_RUNNING_CAPA = MOTOR_OFF;
+    if (MOTOR_CURR_FUNC != 'S')
+    {
+        updateMotorSpeed(MOTOR_OFF);
+        gpio_put(MOTOR_L_FWD,OFF);
+        gpio_put(MOTOR_L_BWD,OFF);
+        gpio_put(MOTOR_R_FWD,OFF);
+        gpio_put(MOTOR_R_BWD,OFF);
+        MOTOR_RUNNING_CAPA = MOTOR_OFF;
+    }
+    else
+    {
+        sendDataOverBT("Already Stopped\n\r");
+    }
 }
 
 void updateMotorSpeed(int level)

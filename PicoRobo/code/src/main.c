@@ -33,43 +33,42 @@ void initModule(void)
                 startMotors();
                 //gpio_put(LED_PIN, ON);
                 MOTOR_CURR_FUNC = 'F';
-                sendDataOverBT("Success");
+                sendDataOverBT("Forward");
             }
             else if (MOTOR_DES_FUNC == 'b' || MOTOR_DES_FUNC == 'B')
             {
                 reverseMotors();
                 MOTOR_CURR_FUNC = 'B';
-                sendDataOverBT("Success");
+                sendDataOverBT("Reverse");
             }
             else if (MOTOR_DES_FUNC == 's' || MOTOR_DES_FUNC == 'S')
             {
                 stopMotors();
                 //gpio_put(LED_PIN, OFF);
                 MOTOR_CURR_FUNC = 'S';
-                sendDataOverBT("Success");
+                sendDataOverBT("Normal Stop");
             }
             else if (MOTOR_DES_FUNC == 'r' || MOTOR_DES_FUNC == 'R')
             {
                 turnRight();
                 MOTOR_CURR_FUNC = 'R';
-                sendDataOverBT("Success");
+                sendDataOverBT("Turn Right");
             }
             else if (MOTOR_DES_FUNC == 'l' || MOTOR_DES_FUNC == 'L')
             {
                 turnLeft();
                 MOTOR_CURR_FUNC = 'L';
-                sendDataOverBT("Success");
+                sendDataOverBT("Turn Left");
             }
             else if (MOTOR_DES_FUNC == 'e' || MOTOR_DES_FUNC == 'E')
             {
                 emergencyBrakes();
                 MOTOR_CURR_FUNC = 'S';
-                sendDataOverBT("Success");
+                sendDataOverBT("Emergency Stop");
             }
             else
             {
-                sendDataOverBT("Unknown command, Try Again!!\n");
-                sendDataOverBT("Failed");
+                sendDataOverBT("Unknown command\n\r");
             }
             DATAINBUFFER = OFF;
             MOTOR_DES_FUNC = '\0';

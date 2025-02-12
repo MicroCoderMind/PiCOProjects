@@ -23,4 +23,5 @@ void sendDataOverBT(const char * datatosend)
         }
     }
     uart_putc(UART2_ID,'\n');
+    uart_putc(UART2_ID,'\r');
 }

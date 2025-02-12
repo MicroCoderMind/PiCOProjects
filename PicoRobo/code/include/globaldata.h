@@ -51,7 +51,7 @@
 
 #define PWM_MASK 32
 
-#define NORMAL_CAPA 10
+#define NORMAL_CAPA 7
 #define FULL_CAPA 10
 #define CAPA_JUMP 0.5
 #define MOTOR_OFF 0
