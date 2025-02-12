@@ -56,7 +56,7 @@
 #define CAPA_JUMP 0.5
 #define MOTOR_OFF 0
 
-extern uint MOTOR_RUNNING_CAPA;
+extern int MOTOR_RUNNING_CAPA;
 extern volatile char MOTOR_DES_FUNC;
 extern char MOTOR_CURR_FUNC;
 

@@ -22,13 +22,15 @@ void initPWM(void)
 {
     gpio_set_function(MOTOR_L_EN, GPIO_FUNC_PWM);
     gpio_set_function(MOTOR_R_EN, GPIO_FUNC_PWM);
+#if defined (__DEBUG__)
     gpio_set_function(LED_PIN, GPIO_FUNC_PWM);
+    pwm_set_enabled(LED_SLICE,1);
+    pwm_set_wrap(LED_SLICE,10);
+#endif
     pwm_set_enabled(MOTOR_L_SLICE,1);
     pwm_set_enabled(MOTOR_R_SLICE,1);
-    pwm_set_enabled(LED_SLICE,1);
     pwm_set_wrap(MOTOR_L_SLICE,10);
     pwm_set_wrap(MOTOR_R_SLICE,10);
-    pwm_set_wrap(LED_SLICE,10);
 }
 
 void initUart(void)

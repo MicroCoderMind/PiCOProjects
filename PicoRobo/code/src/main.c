@@ -2,7 +2,7 @@
 
 #undef DEBUG_START
 
-uint MOTOR_RUNNING_CAPA = 0;
+int MOTOR_RUNNING_CAPA = 0;
 volatile char MOTOR_DES_FUNC = '\0';
 char MOTOR_CURR_FUNC = '\0';
 volatile int DATAINBUFFER = OFF;
@@ -20,9 +20,8 @@ void initModule(void)
     initPWM();
     initUart();
     initUartBT();
-    gpio_put(LED_PIN, ON);
-    sleep_ms(5000);
-    gpio_put(LED_PIN, OFF);
+    blinkled(1,4000);
+    blinkled(10,100);
     sendDataOverBT("\nWelcome to PICO ROBO, Hope you enjoy playing ;-)");
     while(TRUE)
     {
@@ -31,7 +30,6 @@ void initModule(void)
             if (MOTOR_DES_FUNC == 'f' || MOTOR_DES_FUNC == 'F')
             {
                 startMotors();
-                //gpio_put(LED_PIN, ON);
                 MOTOR_CURR_FUNC = 'F';
                 sendDataOverBT("Forward");
             }
@@ -44,7 +42,6 @@ void initModule(void)
             else if (MOTOR_DES_FUNC == 's' || MOTOR_DES_FUNC == 'S')
             {
                 stopMotors();
-                //gpio_put(LED_PIN, OFF);
                 MOTOR_CURR_FUNC = 'S';
                 sendDataOverBT("Normal Stop");
             }
@@ -65,6 +62,14 @@ void initModule(void)
                 emergencyBrakes();
                 MOTOR_CURR_FUNC = 'S';
                 sendDataOverBT("Emergency Stop");
+            }
+            else if (MOTOR_DES_FUNC == '-')
+            {
+                decreaseMotorSpeed();
+            }
+            else if (MOTOR_DES_FUNC == '+')
+            {
+                increaseMotorSpeed();
             }
             else
             {

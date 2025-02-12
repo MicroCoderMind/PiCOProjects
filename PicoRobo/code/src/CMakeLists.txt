@@ -4,6 +4,7 @@ add_executable(${NAME}
         transfer.c
         interrupts.c
         motion.c
+        ledFunctionality.c
         )
 
 # Pull in our pico_stdlib which pulls in commonly used features

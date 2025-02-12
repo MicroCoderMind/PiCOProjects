@@ -9,5 +9,7 @@ extern void turnRight(void);
 extern void turnLeft(void);
 extern void reverseMotors(void);
 extern void emergencyBrakes(void);
+extern void decreaseMotorSpeed(void);
+extern void increaseMotorSpeed(void);
 
 #endif

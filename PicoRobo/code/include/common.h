@@ -14,6 +14,7 @@
 #include "interrupts.h"
 #include "transfer.h"
 #include "motion.h"
+#include "ledFunctionality.h"
 
 extern void initModule(void);
 

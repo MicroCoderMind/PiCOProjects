@@ -6,14 +6,14 @@ void startMotors(void)
     if (MOTOR_CURR_FUNC != 'F')
     {
         stopMotors();
-        MOTOR_RUNNING_CAPA = NORMAL_CAPA;
         gpio_put(MOTOR_R_FWD,ON);
         gpio_put(MOTOR_L_FWD,ON);
         gpio_put(MOTOR_L_BWD,OFF);
         gpio_put(MOTOR_R_BWD,OFF);
-        for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
+        for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
+            MOTOR_RUNNING_CAPA++;
         }
     }
     else
@@ -49,14 +49,14 @@ void turnRight(void)
     if (MOTOR_CURR_FUNC != 'R')
     {
         stopMotors();
-        MOTOR_RUNNING_CAPA = NORMAL_CAPA;
         gpio_put(MOTOR_L_FWD,ON);
         gpio_put(MOTOR_L_BWD,OFF);
         gpio_put(MOTOR_R_FWD,OFF);
         gpio_put(MOTOR_R_BWD,ON);
-        for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
+        for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
+            MOTOR_RUNNING_CAPA++;
         }
     }
     else
@@ -71,14 +71,14 @@ void turnLeft(void)
     if (MOTOR_CURR_FUNC != 'L')
     {
         stopMotors();
-        MOTOR_RUNNING_CAPA = NORMAL_CAPA;
         gpio_put(MOTOR_L_FWD,OFF);
         gpio_put(MOTOR_L_BWD,ON);
         gpio_put(MOTOR_R_FWD,ON);
         gpio_put(MOTOR_R_BWD,OFF);
-        for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
+        for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
+            MOTOR_RUNNING_CAPA++;
         }
     }
     else
@@ -93,12 +93,11 @@ void reverseMotors(void)
     if (MOTOR_CURR_FUNC != 'B')
     {
         stopMotors();
-        MOTOR_RUNNING_CAPA = NORMAL_CAPA;
         gpio_put(MOTOR_L_FWD,OFF);
         gpio_put(MOTOR_L_BWD,ON);
         gpio_put(MOTOR_R_FWD,OFF);
         gpio_put(MOTOR_R_BWD,ON);
-        for (level=0;level<=MOTOR_RUNNING_CAPA;level++)
+        for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
         }
@@ -130,6 +129,55 @@ void updateMotorSpeed(int level)
 {
     pwm_set_chan_level(MOTOR_L_SLICE, MOTOR_L_CHANNEL, level);
     pwm_set_chan_level(MOTOR_R_SLICE, MOTOR_R_CHANNEL, level);
+#if defined (__DEBUG__)
     pwm_set_chan_level(LED_SLICE, LED_CHANNEL, level);
+#endif
     sleep_ms(100);
+}
+
+void decreaseMotorSpeed(void)
+{
+    --MOTOR_RUNNING_CAPA;
+    if (MOTOR_RUNNING_CAPA <= 5)
+    {
+        if (MOTOR_CURR_FUNC != 'S')
+        {
+            MOTOR_RUNNING_CAPA = 0;
+            stopMotors();
+            MOTOR_CURR_FUNC = 'S';
+            sendDataOverBT("Reached minimum speed!!");
+        }
+        else
+        {
+            stopMotors();
+        }
+    }
+    else
+    {
+        updateMotorSpeed(MOTOR_RUNNING_CAPA);
+        sendDataOverBT("Speed Updated!!");
+    }
+}
+
+void increaseMotorSpeed(void)
+{
+    ++MOTOR_RUNNING_CAPA;
+    if (MOTOR_RUNNING_CAPA != FULL_CAPA)
+    {
+        if (MOTOR_RUNNING_CAPA >= FULL_CAPA)
+        {
+            MOTOR_RUNNING_CAPA = FULL_CAPA;
+            sendDataOverBT("Reached maximum speed!!");
+        }
+        else
+        {
+            updateMotorSpeed(MOTOR_RUNNING_CAPA);
+            sendDataOverBT("Speed Updated!!");
+        }
+    }
+    else
+    {
+        updateMotorSpeed(MOTOR_RUNNING_CAPA);
+        sendDataOverBT("Reached maximum speed!!");
+    }
 }
