@@ -29,7 +29,6 @@ void initModule(void)
         {
             if (MOTOR_DES_FUNC == 'f' || MOTOR_DES_FUNC == 'F')
             {
-                toggleLed(LED_PIN, ON);
                 startMotors();
                 MOTOR_CURR_FUNC = 'F';
                 sendDataOverBT("Forward");
