@@ -22,11 +22,6 @@ void initPWM(void)
 {
     gpio_set_function(MOTOR_L_EN, GPIO_FUNC_PWM);
     gpio_set_function(MOTOR_R_EN, GPIO_FUNC_PWM);
-#if defined (__DEBUG__)
-    gpio_set_function(LED_PIN, GPIO_FUNC_PWM);
-    pwm_set_enabled(LED_SLICE,1);
-    pwm_set_wrap(LED_SLICE,10);
-#endif
     pwm_set_enabled(MOTOR_L_SLICE,1);
     pwm_set_enabled(MOTOR_R_SLICE,1);
     pwm_set_wrap(MOTOR_L_SLICE,10);
@@ -52,7 +47,11 @@ void initUartBT(void)
     uart_init(uart1, 2400);
     gpio_set_function(UART2_TX_PIN, UART_FUNCSEL_NUM(UART2_ID, UART2_TX_PIN));
     gpio_set_function(UART2_RX_PIN, UART_FUNCSEL_NUM(UART2_ID, UART2_RX_PIN));
+#if defined (__DEBUG__ )
+    uart_set_baudrate(UART2_ID, BAUD_RATE_BT_DEBUG);
+#elif defined (__FUNCTION__)
     uart_set_baudrate(UART2_ID, BAUD_RATE);
+#endif
     uart_set_hw_flow(UART2_ID, false, false);
     uart_set_format(UART2_ID, DATA_BITS, STOP_BITS, PARITY);
     uart_set_fifo_enabled(UART2_ID, false);

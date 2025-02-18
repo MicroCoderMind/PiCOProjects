@@ -1,52 +1,70 @@
 #include "../include/common.h"
 
 #if defined (__DEBUG__)
-void uartInterruptHandler(void) {
-    int chars_rxed = 0;
-    char temp;
-    while (uart_is_readable(UART1_ID)) {};
+void uartInterruptHandler(void)
+{
+    char temp[1];
+    while (uart_is_readable(UART1_ID))
+    {
+        temp[0] = uart_getc(UART1_ID);
+        if (uart_is_writable(UART2_ID))
+        {
+            if (temp[0] != 0x0d)
+            {
+                uart_putc(UART2_ID, temp[0]);
+            }
+            else
+            {
+                uart_putc(UART2_ID, '\r');
+                uart_putc(UART2_ID, '\n');
+            }
+        }
+    }
 }
-
 void uartBTInterruptHandler(void)
 {
-    char temp;
-    while (uart_is_readable(UART2_ID)) {
-        temp = uart_getc(UART2_ID);
+    char temp[1];
+    gpio_put(LED_PIN,OFF);
+    while (uart_is_readable(UART2_ID))
+    {
+        temp[0] = uart_getc(UART2_ID);
         if (uart_is_writable(UART1_ID))
         {
-            uart_putc(UART1_ID,temp);
+            uart_putc(UART1_ID, temp[0]);
         }
     }
 }
 
 #elif defined (__FUNCTION__)
+
 void uartInterruptHandler(void)
 {
-    char temp;
-    while (uart_is_readable(UART1_ID)) {
-        temp = uart_getc(UART1_ID);
-        if (temp = '~')
+    char temp[1];
+    while (uart_is_readable(UART1_ID))
+    {
+        temp[0] = uart_getc(UART1_ID);
+        if (temp[0] != '\0')
         {
-            MOTOR_CURR_FUNC = 'D';
+            MOTOR_DES_FUNC = temp[0];
             DATAINBUFFER = ON;
+            temp[0] = '\0';
         }
     }
 }
 
 void uartBTInterruptHandler(void)
 {
-    char temp;
-    while (uart_is_readable(UART2_ID)) {
-        temp = uart_getc(UART2_ID);
+    char temp[1];
+    while (uart_is_readable(UART2_ID))
+    {
+        temp[0] = uart_getc(UART2_ID);
         if (temp != '\0')
         {
-            MOTOR_DES_FUNC = temp;
+            MOTOR_DES_FUNC = temp[0];
             DATAINBUFFER = ON;
-            temp = '\0';
-        }
-        else{
-            //sendDataOverUART(temp);
+            temp[0] = '\0';
         }
     }
 }
+
 #endif

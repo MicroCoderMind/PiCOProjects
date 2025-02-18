@@ -6,6 +6,7 @@ int MOTOR_RUNNING_CAPA = 0;
 volatile char MOTOR_DES_FUNC = '\0';
 char MOTOR_CURR_FUNC = '\0';
 volatile int DATAINBUFFER = OFF;
+volatile int DATAINBUFFER_DEBUG = OFF;
 int LED_STATUS = OFF;
 char temp = '\0';
 
@@ -20,8 +21,7 @@ void initModule(void)
     initPWM();
     initUart();
     initUartBT();
-    blinkled(1,4000);
-    blinkled(10,100);
+    blinkled(20,100);
     sendDataOverBT("\nWelcome to PICO ROBO, Hope you enjoy playing ;-)");
     while(TRUE)
     {
@@ -29,6 +29,7 @@ void initModule(void)
         {
             if (MOTOR_DES_FUNC == 'f' || MOTOR_DES_FUNC == 'F')
             {
+                toggleLed(LED_PIN, ON);
                 startMotors();
                 MOTOR_CURR_FUNC = 'F';
                 sendDataOverBT("Forward");

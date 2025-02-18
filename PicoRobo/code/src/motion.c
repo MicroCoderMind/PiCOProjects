@@ -7,9 +7,9 @@ void startMotors(void)
     {
         stopMotors();
         gpio_put(MOTOR_R_FWD,ON);
+        gpio_put(MOTOR_R_BWD,OFF);
         gpio_put(MOTOR_L_FWD,ON);
         gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_BWD,OFF);
         for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
@@ -22,6 +22,28 @@ void startMotors(void)
     }
 }
 
+void reverseMotors(void)
+{
+    uint level;
+    if (MOTOR_CURR_FUNC != 'B')
+    {
+        stopMotors();
+        gpio_put(MOTOR_L_FWD,OFF);
+        gpio_put(MOTOR_L_BWD,ON);
+        gpio_put(MOTOR_R_FWD,OFF);
+        gpio_put(MOTOR_R_BWD,ON);
+        for (level=0;level<=NORMAL_CAPA;level++)
+        {
+            updateMotorSpeed(level);
+            MOTOR_RUNNING_CAPA++;
+        }
+    }
+    else
+    {
+        sendDataOverBT("Already Moving Backward\n\r");
+    }
+}
+
 void stopMotors(void)
 {
     int level;
@@ -30,6 +52,7 @@ void stopMotors(void)
         for (level=MOTOR_RUNNING_CAPA;level>=0;level--)
         {
             updateMotorSpeed(level);
+            sleep_ms(100);
         }
         gpio_put(MOTOR_L_FWD,OFF);
         gpio_put(MOTOR_L_BWD,OFF);
@@ -87,27 +110,6 @@ void turnLeft(void)
     }
 }
 
-void reverseMotors(void)
-{
-    uint level;
-    if (MOTOR_CURR_FUNC != 'B')
-    {
-        stopMotors();
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,ON);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,ON);
-        for (level=0;level<=NORMAL_CAPA;level++)
-        {
-            updateMotorSpeed(level);
-        }
-    }
-    else
-    {
-        sendDataOverBT("Already Moving Backward\n\r");
-    }
-}
-
 void emergencyBrakes(void)
 {
     if (MOTOR_CURR_FUNC != 'S')
@@ -129,9 +131,6 @@ void updateMotorSpeed(int level)
 {
     pwm_set_chan_level(MOTOR_L_SLICE, MOTOR_L_CHANNEL, level);
     pwm_set_chan_level(MOTOR_R_SLICE, MOTOR_R_CHANNEL, level);
-#if defined (__DEBUG__)
-    pwm_set_chan_level(LED_SLICE, LED_CHANNEL, level);
-#endif
     sleep_ms(100);
 }
 
