@@ -1,5 +1,9 @@
 #include "../include/common.h"
 
+/**
+ * @brief Send data over UART
+ * @param datatosend Data to send
+ */
 void sendDataOverUART(const char * datatosend)
 {
     uint i;
@@ -12,6 +16,10 @@ void sendDataOverUART(const char * datatosend)
     }
 }
 
+/**
+ * @brief Send data over Bluetooth
+ * @param datatosend Data to send
+ */
 void sendDataOverBT(const char * datatosend)
 {
     uint i;

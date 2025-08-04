@@ -5,6 +5,8 @@ add_executable(${NAME}
         interrupts.c
         motion.c
         ledFunctionality.c
+        motorControls.c
+        sensors.c
         )
 
 # Pull in our pico_stdlib which pulls in commonly used features

@@ -1,182 +1,95 @@
 #include "../include/common.h"
 
-void startMotors(void)
+/**
+ * @brief Manual mode for motor control
+ */
+void manMode(void)
 {
-    uint level;
-    if (MOTOR_CURR_FUNC != 'F')
+    if (DATAINBUFFER == ON && MOTOR_DES_FUNC != '\0')
     {
-        stopMotors();
-        gpio_put(MOTOR_R_FWD,ON);
-        gpio_put(MOTOR_R_BWD,OFF);
-        gpio_put(MOTOR_L_FWD,ON);
-        gpio_put(MOTOR_L_BWD,OFF);
-        for (level=0;level<=NORMAL_CAPA;level++)
+        if (MOTOR_DES_FUNC == 'f' || MOTOR_DES_FUNC == 'F')
         {
-            updateMotorSpeed(level);
-            MOTOR_RUNNING_CAPA++;
+            startMotors();
+            MOTOR_CURR_FUNC = 'F';
+            sendDataOverBT("Forward");
         }
-    }
-    else
-    {
-        sendDataOverBT("Already Moving Forward\n\r");
-    }
-}
-
-void reverseMotors(void)
-{
-    uint level;
-    if (MOTOR_CURR_FUNC != 'B')
-    {
-        stopMotors();
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,ON);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,ON);
-        for (level=0;level<=NORMAL_CAPA;level++)
+        else if (MOTOR_DES_FUNC == 'b' || MOTOR_DES_FUNC == 'B')
         {
-            updateMotorSpeed(level);
-            MOTOR_RUNNING_CAPA++;
+            reverseMotors();
+            MOTOR_CURR_FUNC = 'B';
+            sendDataOverBT("Reverse");
         }
-    }
-    else
-    {
-        sendDataOverBT("Already Moving Backward\n\r");
-    }
-}
-
-void stopMotors(void)
-{
-    int level;
-    if (MOTOR_CURR_FUNC != 'S')
-    {
-        for (level=MOTOR_RUNNING_CAPA;level>=0;level--)
+        else if (MOTOR_DES_FUNC == 's' || MOTOR_DES_FUNC == 'S')
         {
-            updateMotorSpeed(level);
-            sleep_ms(100);
-        }
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,OFF);
-        MOTOR_RUNNING_CAPA = MOTOR_OFF;
-    }
-    else
-    {
-        sendDataOverBT("Already Stopped\n\r");
-    }
-}
-
-void turnRight(void)
-{
-    uint level;
-    if (MOTOR_CURR_FUNC != 'R')
-    {
-        stopMotors();
-        gpio_put(MOTOR_L_FWD,ON);
-        gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,ON);
-        for (level=0;level<=NORMAL_CAPA;level++)
-        {
-            updateMotorSpeed(level);
-            MOTOR_RUNNING_CAPA++;
-        }
-    }
-    else
-    {
-        sendDataOverBT("Already Turning Right\n\r");
-    }
-}
-
-void turnLeft(void)
-{
-    uint level;
-    if (MOTOR_CURR_FUNC != 'L')
-    {
-        stopMotors();
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,ON);
-        gpio_put(MOTOR_R_FWD,ON);
-        gpio_put(MOTOR_R_BWD,OFF);
-        for (level=0;level<=NORMAL_CAPA;level++)
-        {
-            updateMotorSpeed(level);
-            MOTOR_RUNNING_CAPA++;
-        }
-    }
-    else
-    {
-        sendDataOverBT("Already Turning Left\n\r");
-    }
-}
-
-void emergencyBrakes(void)
-{
-    if (MOTOR_CURR_FUNC != 'S')
-    {
-        updateMotorSpeed(MOTOR_OFF);
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,OFF);
-        MOTOR_RUNNING_CAPA = MOTOR_OFF;
-    }
-    else
-    {
-        sendDataOverBT("Already Stopped\n\r");
-    }
-}
-
-void updateMotorSpeed(int level)
-{
-    pwm_set_chan_level(MOTOR_L_SLICE, MOTOR_L_CHANNEL, level);
-    pwm_set_chan_level(MOTOR_R_SLICE, MOTOR_R_CHANNEL, level);
-    sleep_ms(100);
-}
-
-void decreaseMotorSpeed(void)
-{
-    --MOTOR_RUNNING_CAPA;
-    if (MOTOR_RUNNING_CAPA <= 5)
-    {
-        if (MOTOR_CURR_FUNC != 'S')
-        {
-            MOTOR_RUNNING_CAPA = 0;
             stopMotors();
             MOTOR_CURR_FUNC = 'S';
-            sendDataOverBT("Reached minimum speed!!");
+            sendDataOverBT("Normal Stop");
+        }
+        else if (MOTOR_DES_FUNC == 'r' || MOTOR_DES_FUNC == 'R')
+        {
+            turnRight();
+            MOTOR_CURR_FUNC = 'R';
+            sendDataOverBT("Turn Right");
+        }
+        else if (MOTOR_DES_FUNC == 'l' || MOTOR_DES_FUNC == 'L')
+        {
+            turnLeft();
+            MOTOR_CURR_FUNC = 'L';
+            sendDataOverBT("Turn Left");
+        }
+        else if (MOTOR_DES_FUNC == 'e' || MOTOR_DES_FUNC == 'E')
+        {
+            emergencyBrakes();
+            MOTOR_CURR_FUNC = 'S';
+            sendDataOverBT("Emergency Stop");
+        }
+        else if (MOTOR_DES_FUNC == '-')
+        {
+            decreaseMotorSpeed();
+        }
+        else if (MOTOR_DES_FUNC == '+')
+        {
+            increaseMotorSpeed();
+        }
+        else if (MOTOR_DES_FUNC == 'h' || MOTOR_DES_FUNC == 'H')
+        {
+            sendDataOverBT("Help: f/F - Forward, \n b/B - Backward, \n s/S - Stop, \n r/R - Turn Right, \n l/L - Turn Left, \n e/E - Emergency Stop, \n + - Increase Speed, \n - - Decrease Speed");
+        }
+        else if (MOTOR_DES_FUNC == 'i' || MOTOR_DES_FUNC == 'I')
+        {
+            increaseMotorSpeed();
+        }
+        else if (MOTOR_DES_FUNC == 'a' || MOTOR_DES_FUNC == 'A')
+        {
+            OP_MODE = AUTO;
+            sendDataOverBT("Mode changed to Auto");
+        }
+        else if (MOTOR_DES_FUNC == 'm' || MOTOR_DES_FUNC == 'M')
+        {
+            OP_MODE = MANUAL;
+            sendDataOverBT("Mode changed to Manual");
         }
         else
         {
-            stopMotors();
+            sendDataOverBT("Unknown command, Stopping motors for safety\n\r");
+            OP_MODE = 255; // Set to an invalid mode to indicate error
+            emergencyBrakes();
+            MOTOR_CURR_FUNC = 'S';
+            sendDataOverBT("Emergency Stop");
         }
+        DATAINBUFFER = OFF;
+        MOTOR_DES_FUNC = '\0';
     }
     else
     {
-        updateMotorSpeed(MOTOR_RUNNING_CAPA);
-        sendDataOverBT("Speed Updated!!");
+        //do nothing
     }
+    sleep_ms(50);
 }
 
-void increaseMotorSpeed(void)
+/**
+ * @brief Auto mode for motor control
+ */
+void autoMode(void)
 {
-    ++MOTOR_RUNNING_CAPA;
-    if (MOTOR_RUNNING_CAPA != FULL_CAPA)
-    {
-        if (MOTOR_RUNNING_CAPA >= FULL_CAPA)
-        {
-            MOTOR_RUNNING_CAPA = FULL_CAPA;
-            sendDataOverBT("Reached maximum speed!!");
-        }
-        else
-        {
-            updateMotorSpeed(MOTOR_RUNNING_CAPA);
-            sendDataOverBT("Speed Updated!!");
-        }
-    }
-    else
-    {
-        updateMotorSpeed(MOTOR_RUNNING_CAPA);
-        sendDataOverBT("Reached maximum speed!!");
-    }
 }

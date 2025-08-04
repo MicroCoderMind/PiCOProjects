@@ -22,24 +22,10 @@ void initPWM(void)
 {
     gpio_set_function(MOTOR_L_EN, GPIO_FUNC_PWM);
     gpio_set_function(MOTOR_R_EN, GPIO_FUNC_PWM);
-    pwm_set_enabled(MOTOR_L_SLICE,1);
-    pwm_set_enabled(MOTOR_R_SLICE,1);
     pwm_set_wrap(MOTOR_L_SLICE,10);
     pwm_set_wrap(MOTOR_R_SLICE,10);
-}
-
-void initUart(void)
-{
-    uart_init(UART1_ID, 2400);
-    gpio_set_function(UART1_TX_PIN, UART_FUNCSEL_NUM(UART1_ID, UART1_TX_PIN));
-    gpio_set_function(UART1_RX_PIN, UART_FUNCSEL_NUM(UART1_ID, UART1_RX_PIN));
-    uart_set_baudrate(UART1_ID, BAUD_RATE);
-    uart_set_hw_flow(UART1_ID, false, false);
-    uart_set_format(UART1_ID, DATA_BITS, STOP_BITS, PARITY);
-    uart_set_fifo_enabled(UART1_ID, false);
-    irq_set_exclusive_handler(UART0_IRQ, uartInterruptHandler);
-    irq_set_enabled(UART0_IRQ, true);
-    uart_set_irq_enables(UART1_ID, true, false);
+    pwm_set_enabled(MOTOR_L_SLICE,1);
+    pwm_set_enabled(MOTOR_R_SLICE,1);
 }
 
 void initUartBT(void)
@@ -58,4 +44,46 @@ void initUartBT(void)
     irq_set_exclusive_handler(UART1_IRQ, uartBTInterruptHandler);
     irq_set_enabled(UART1_IRQ, true);
     uart_set_irq_enables(UART2_ID, true, false);
+}
+
+void initUart(void)
+{
+    uart_init(UART1_ID, 2400);
+    gpio_set_function(UART1_TX_PIN, UART_FUNCSEL_NUM(UART1_ID, UART1_TX_PIN));
+    gpio_set_function(UART1_RX_PIN, UART_FUNCSEL_NUM(UART1_ID, UART1_RX_PIN));
+    uart_set_baudrate(UART1_ID, BAUD_RATE);
+    uart_set_hw_flow(UART1_ID, false, false);
+    uart_set_format(UART1_ID, DATA_BITS, STOP_BITS, PARITY);
+    uart_set_fifo_enabled(UART1_ID, false);
+    irq_set_exclusive_handler(UART0_IRQ, uartInterruptHandler);
+    irq_set_enabled(UART0_IRQ, true);
+    uart_set_irq_enables(UART1_ID, true, false);
+}
+
+void init(void)
+{
+    initMisc();
+    initPWM();
+    initUartBT();
+    initUart();
+}
+
+void initSensors()
+{
+    gpio_init(IR_SENSOR_LFC);
+    gpio_init(IR_SENSOR_LBC);
+    gpio_init(USS_SENSOR_LC);
+    gpio_init(IR_SENSOR_RFC);
+    gpio_init(IR_SENSOR_RBC);
+    gpio_init(USS_SENSOR_RC);
+    gpio_init(IR_SENSOR_FC);
+    gpio_init(IR_SENSOR_BC);
+    gpio_set_dir(IR_SENSOR_LFC, GPIO_IN);
+    gpio_set_dir(IR_SENSOR_LBC, GPIO_IN);
+    gpio_set_dir(USS_SENSOR_LC, GPIO_IN);
+    gpio_set_dir(IR_SENSOR_RFC, GPIO_IN);
+    gpio_set_dir(IR_SENSOR_RBC, GPIO_IN);
+    gpio_set_dir(USS_SENSOR_RC, GPIO_IN);
+    gpio_set_dir(IR_SENSOR_FC, GPIO_IN);
+    gpio_set_dir(IR_SENSOR_BC, GPIO_IN);
 }

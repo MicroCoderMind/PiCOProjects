@@ -1,13 +1,10 @@
-/***************************************************************************
-*  File Name: global_data.h                                                *
-*--------------------------------------------------------------------------*
-*  Description: This file contains declarations of all global parameters   *
-*               used in this project.                                      *
-*                                                                          *
-*--------------------------------------------------------------------------*
-*  Comments:	                                                           *
-*                                                                          *
-***************************************************************************/
+/*********************************File Header********************************
+ * File Name          : globaldata.h
+ * Description        : This file contains the global definitions and macros
+ *                      used throughout the project.
+ * Author             : Your Name
+ * Date               : YYYY-MM-DD
+ *****************************************************************************/
 #ifndef __GLOBAL__
 #define __GLOBAL__
 #define OFF 0
@@ -17,6 +14,8 @@
 #define NA 5
 #define TRUE 1
 #define FALSE 0
+#define AUTO 0
+#define MANUAL 1
 #define UART1_ID uart0
 #define UART2_ID uart1
 #define BAUD_RATE 115200
@@ -25,6 +24,7 @@
 #define STOP_BITS 1
 #define PARITY UART_PARITY_NONE
 #define LED_PIN 25
+
 // We are using pins 0 and 1, but see the GPIO function select table in the
 // datasheet for information on which other pins can be used.
 #define UART1_TX_PIN 0
@@ -49,6 +49,17 @@
 #define MOTOR_R_FWD 19
 #define MOTOR_R_BWD 18
 
+#define IR_SENSOR_LFC 11
+#define IR_SENSOR_LBC 12
+#define USS_SENSOR_LC 13
+
+#define IR_SENSOR_RFC 26
+#define IR_SENSOR_RBC 27
+#define USS_SENSOR_RC 28
+
+#define IR_SENSOR_FC 16
+#define IR_SENSOR_BC 17
+
 #define PWM_MASK 32
 
 #define NORMAL_CAPA 7
@@ -62,6 +73,7 @@ extern char MOTOR_CURR_FUNC;
 
 extern volatile int DATAINBUFFER;
 extern int LED_STATUS;
+extern int OP_MODE;
 
 #endif
 /********************************End of File*******************************/

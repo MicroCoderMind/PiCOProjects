@@ -1,5 +1,10 @@
 #include "../include/common.h"
 
+/**
+ * @brief Blink LED
+ * @param times Number of times to blink
+ * @param delayms Delay between blinks in milliseconds
+ */
 void blinkled(int times, int delayms)
 {
     uint i;
@@ -12,6 +17,12 @@ void blinkled(int times, int delayms)
     }
 }
 
+/**
+ * @brief Toggle LED state
+ *
+ * @param ledpin
+ * @param status
+ */
 void toggleLed(int ledpin, int status)
 {
     gpio_put(ledpin, status);

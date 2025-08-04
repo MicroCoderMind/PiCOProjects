@@ -1,6 +1,7 @@
 #include "../include/common.h"
 
-#if defined (__DEBUG__)
+#if defined (__DEBUGBT__)
+/** UART Interrupt Handler */
 void uartInterruptHandler(void)
 {
     char temp[1];
@@ -21,6 +22,8 @@ void uartInterruptHandler(void)
         }
     }
 }
+
+/** UART Bluetooth Interrupt Handler */
 void uartBTInterruptHandler(void)
 {
     char temp[1];
@@ -36,7 +39,7 @@ void uartBTInterruptHandler(void)
 }
 
 #elif defined (__FUNCTION__)
-
+/** UART Interrupt Handler */
 void uartInterruptHandler(void)
 {
     char temp[1];
@@ -51,7 +54,7 @@ void uartInterruptHandler(void)
         }
     }
 }
-
+/** UART Bluetooth Interrupt Handler */
 void uartBTInterruptHandler(void)
 {
     char temp[1];
