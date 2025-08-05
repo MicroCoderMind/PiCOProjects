@@ -14,6 +14,8 @@ void sendDataOverUART(const char * datatosend)
             uart_putc(UART1_ID,datatosend[i++]);
         }
     }
+    uart_putc(UART1_ID,'\n');
+    uart_putc(UART1_ID,'\r');
 }
 
 /**
@@ -32,4 +34,11 @@ void sendDataOverBT(const char * datatosend)
     }
     uart_putc(UART2_ID,'\n');
     uart_putc(UART2_ID,'\r');
+}
+
+void sendDataOverBTwithConversion(int datatosend)
+{
+    char buffer[10];
+    sprintf(buffer, "%d", datatosend);
+    sendDataOverBT(buffer);
 }

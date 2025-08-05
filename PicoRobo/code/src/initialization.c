@@ -30,7 +30,7 @@ void initPWM(void)
 
 void initUartBT(void)
 {
-    uart_init(uart1, 2400);
+    uart_init(UART2_ID, 2400);
     gpio_set_function(UART2_TX_PIN, UART_FUNCSEL_NUM(UART2_ID, UART2_TX_PIN));
     gpio_set_function(UART2_RX_PIN, UART_FUNCSEL_NUM(UART2_ID, UART2_RX_PIN));
 #if defined (__DEBUG__ )
@@ -66,9 +66,10 @@ void init(void)
     initPWM();
     initUartBT();
     initUart();
+    initSensors();
 }
 
-void initSensors()
+void initSensors(void)
 {
     gpio_init(IR_SENSOR_LFC);
     gpio_init(IR_SENSOR_LBC);

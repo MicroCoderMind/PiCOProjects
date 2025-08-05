@@ -23,7 +23,14 @@ void blinkled(int times, int delayms)
  * @param ledpin
  * @param status
  */
-void toggleLed(int ledpin, int status)
+void toggleLed(int ledpin)
 {
-    gpio_put(ledpin, status);
+    if(gpio_get(LED_PIN))
+    {
+        gpio_put(ledpin, OFF);
+    }
+    else
+    {
+        gpio_put(ledpin, ON);
+    }
 }

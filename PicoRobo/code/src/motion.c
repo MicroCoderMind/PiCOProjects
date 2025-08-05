@@ -5,13 +5,14 @@
  */
 void manMode(void)
 {
+    char temp[1];
     if (DATAINBUFFER == ON && MOTOR_DES_FUNC != '\0')
     {
         if (MOTOR_DES_FUNC == 'f' || MOTOR_DES_FUNC == 'F')
         {
             startMotors();
             MOTOR_CURR_FUNC = 'F';
-            sendDataOverBT("Forward");
+            sendDataOverUART("Forward");
         }
         else if (MOTOR_DES_FUNC == 'b' || MOTOR_DES_FUNC == 'B')
         {
@@ -72,10 +73,11 @@ void manMode(void)
         else
         {
             sendDataOverBT("Unknown command, Stopping motors for safety\n\r");
-            OP_MODE = 255; // Set to an invalid mode to indicate error
             emergencyBrakes();
             MOTOR_CURR_FUNC = 'S';
             sendDataOverBT("Emergency Stop");
+            temp[0] = MOTOR_DES_FUNC;
+            sendDataOverUART(temp);
         }
         DATAINBUFFER = OFF;
         MOTOR_DES_FUNC = '\0';
@@ -92,4 +94,20 @@ void manMode(void)
  */
 void autoMode(void)
 {
+    while(MOTOR_DES_FUNC != 'M' || MOTOR_DES_FUNC != 'm')
+    {
+        // @brief Check for obstacles using IR sensors
+        if (gpio_get(IR_SENSOR_FC) == 0) { // Assuming active-low output for obstacle detection
+            emergencyBrakes();
+            MOTOR_CURR_FUNC = 'S';
+            sendDataOverBTwithConversion(0);
+            sendDataOverUART("Obstacle detected in front, Stopping motors");
+        }
+        if (gpio_get(IR_SENSOR_LFC) == 0) { // Assuming active-low output for obstacle detection
+            toggleLed(LED_PIN);
+            sendDataOverBTwithConversion(1);
+        }
+        sleep_ms(100); // Small delay
+    }
+
 }

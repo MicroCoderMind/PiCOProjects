@@ -8,8 +8,7 @@ char MOTOR_CURR_FUNC = '\0';
 volatile int DATAINBUFFER = OFF;
 volatile int DATAINBUFFER_DEBUG = OFF;
 int LED_STATUS = OFF;
-int OP_MODE = 0; // 0 for Auto, 1 for manual
-char temp = '\0';
+int OP_MODE = MANUAL; // 0 for Auto, 1 for manual
 
 /** Main function */
 int main(void)
@@ -24,8 +23,10 @@ int main(void)
 void initModule(void)
 {
     init();
+    while(MOTOR_DES_FUNC != 'i' || MOTOR_DES_FUNC != 'I');
     blinkled(20,100);
     sendDataOverBT("\nWelcome to PICO ROBO, Hope you enjoy playing ;-)");
+    sendDataOverUART("\nWelcome to PICO ROBO, Hope you enjoy playing ;-)");
     sendDataOverBT("\nDefault mode set to manual");
 }
 
@@ -34,6 +35,7 @@ void initModule(void)
  */
 void operation(void)
 {
+    toggleLed(LED_PIN);
     while(TRUE)
     {
         if (OP_MODE == MANUAL)
@@ -42,7 +44,7 @@ void operation(void)
         }
         else if (OP_MODE == AUTO)
         {
-                autoMode();
+            autoMode();
         }
         else
         {
