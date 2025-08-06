@@ -12,37 +12,31 @@ void manMode(void)
         {
             startMotors();
             MOTOR_CURR_FUNC = 'F';
-            sendDataOverUART("Forward");
         }
         else if (MOTOR_DES_FUNC == 'b' || MOTOR_DES_FUNC == 'B')
         {
             reverseMotors();
             MOTOR_CURR_FUNC = 'B';
-            sendDataOverBT("Reverse");
         }
         else if (MOTOR_DES_FUNC == 's' || MOTOR_DES_FUNC == 'S')
         {
             stopMotors();
             MOTOR_CURR_FUNC = 'S';
-            sendDataOverBT("Normal Stop");
         }
         else if (MOTOR_DES_FUNC == 'r' || MOTOR_DES_FUNC == 'R')
         {
             turnRight();
             MOTOR_CURR_FUNC = 'R';
-            sendDataOverBT("Turn Right");
         }
         else if (MOTOR_DES_FUNC == 'l' || MOTOR_DES_FUNC == 'L')
         {
             turnLeft();
             MOTOR_CURR_FUNC = 'L';
-            sendDataOverBT("Turn Left");
         }
         else if (MOTOR_DES_FUNC == 'e' || MOTOR_DES_FUNC == 'E')
         {
             emergencyBrakes();
             MOTOR_CURR_FUNC = 'S';
-            sendDataOverBT("Emergency Stop");
         }
         else if (MOTOR_DES_FUNC == '-')
         {
@@ -58,17 +52,46 @@ void manMode(void)
         }
         else if (MOTOR_DES_FUNC == 'i' || MOTOR_DES_FUNC == 'I')
         {
-            increaseMotorSpeed();
-        }
-        else if (MOTOR_DES_FUNC == 'a' || MOTOR_DES_FUNC == 'A')
-        {
-            OP_MODE = AUTO;
-            sendDataOverBT("Mode changed to Auto");
-        }
-        else if (MOTOR_DES_FUNC == 'm' || MOTOR_DES_FUNC == 'M')
-        {
-            OP_MODE = MANUAL;
-            sendDataOverBT("Mode changed to Manual");
+            char mode[10];
+            if (OP_MODE == MANUAL)
+            {
+                strcpy(mode, "Manual");
+            }
+            else
+            {
+                strcpy(mode, "Auto");
+            }
+            sendDataOverBT("Current Speed: ");
+            sendDataOverBTwithINTConversion(MOTOR_RUNNING_CAPA);
+            sendDataOverBT("Motor Mode: ");
+            sendDataOverBT(mode);
+            sendDataOverBT("Motor Status: ");
+            if (MOTOR_CURR_FUNC == 'S')
+            {
+                sendDataOverBT("Stopped");
+            }
+            else if (MOTOR_CURR_FUNC == 'F')
+            {
+                sendDataOverBT("Forward");
+            }
+            else if (MOTOR_CURR_FUNC == 'B')
+            {
+                sendDataOverBT("Backward");
+            }
+            else if (MOTOR_CURR_FUNC == 'L')
+            {
+                sendDataOverBT("Left");
+            }
+            else if (MOTOR_CURR_FUNC == 'R')
+            {
+                sendDataOverBT("Right");
+            }
+            else
+            {
+                sendDataOverBT("Unknown");
+            }
+            sendDataOverBT("Motor Running Capacity: ");
+            sendDataOverBTwithINTConversion(MOTOR_RUNNING_CAPA);
         }
         else
         {
@@ -94,20 +117,51 @@ void manMode(void)
  */
 void autoMode(void)
 {
-    while(MOTOR_DES_FUNC != 'M' || MOTOR_DES_FUNC != 'm')
+    float distance_cm;
+    while(MOTOR_DES_FUNC != 'M' && MOTOR_DES_FUNC != 'm')
     {
+        /*
         // @brief Check for obstacles using IR sensors
         if (gpio_get(IR_SENSOR_FC) == 0) { // Assuming active-low output for obstacle detection
             emergencyBrakes();
             MOTOR_CURR_FUNC = 'S';
-            sendDataOverBTwithConversion(0);
+            sendDataOverBTwithINTConversion(0);
             sendDataOverUART("Obstacle detected in front, Stopping motors");
         }
         if (gpio_get(IR_SENSOR_LFC) == 0) { // Assuming active-low output for obstacle detection
             toggleLed(LED_PIN);
-            sendDataOverBTwithConversion(1);
+            sendDataOverBTwithINTConversion(1);
         }
         sleep_ms(100); // Small delay
+        */
+       // Trigger the sensor
+        gpio_put(USS_SENSOR_TRIG_RC, ON);
+        sleep_us(10);
+        gpio_put(USS_SENSOR_TRIG_RC, OFF);
+
+        // Measure pulse duration
+        uint32_t start_time = 0;
+        uint32_t end_time = 0;
+
+        while (gpio_get(USS_SENSOR_EDGE_RC) == OFF) {
+            // Wait for ECHO to go high
+        }
+        start_time = time_us_32();
+
+        while (gpio_get(USS_SENSOR_EDGE_RC) == ON) {
+            // Wait for ECHO to go low
+        }
+        end_time = time_us_32();
+
+        uint32_t pulse_duration = end_time - start_time;
+
+        // Calculate distance
+        //Distance (cm) = (Pulse Duration (microseconds) * Speed of Sound (cm/us)) / 2 (Devided by 2 is done so that we can get one way distance)
+        distance_cm = ((float)pulse_duration * 0.0343) / 2.0;
+
+        sendDataOverBTwithFLOATConversion(distance_cm);
+
+        sleep_ms(100); // Small delay before next measurement
     }
 
 }

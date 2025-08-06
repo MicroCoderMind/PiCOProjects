@@ -73,18 +73,24 @@ void initSensors(void)
 {
     gpio_init(IR_SENSOR_LFC);
     gpio_init(IR_SENSOR_LBC);
-    gpio_init(USS_SENSOR_LC);
+    gpio_init(USS_SENSOR_TRIG_LC);
+    gpio_init(USS_SENSOR_EDGE_LC);
     gpio_init(IR_SENSOR_RFC);
     gpio_init(IR_SENSOR_RBC);
-    gpio_init(USS_SENSOR_RC);
+    gpio_init(USS_SENSOR_TRIG_RC);
+    gpio_init(USS_SENSOR_EDGE_RC);
     gpio_init(IR_SENSOR_FC);
     gpio_init(IR_SENSOR_BC);
     gpio_set_dir(IR_SENSOR_LFC, GPIO_IN);
     gpio_set_dir(IR_SENSOR_LBC, GPIO_IN);
-    gpio_set_dir(USS_SENSOR_LC, GPIO_IN);
+    gpio_set_dir(USS_SENSOR_TRIG_LC, GPIO_OUT);
+    gpio_put(USS_SENSOR_TRIG_LC, 0);
+    gpio_set_dir(USS_SENSOR_EDGE_LC, GPIO_IN);
     gpio_set_dir(IR_SENSOR_RFC, GPIO_IN);
     gpio_set_dir(IR_SENSOR_RBC, GPIO_IN);
-    gpio_set_dir(USS_SENSOR_RC, GPIO_IN);
+    gpio_set_dir(USS_SENSOR_TRIG_RC, GPIO_OUT);
+    gpio_put(USS_SENSOR_TRIG_RC, 0);
+    gpio_set_dir(USS_SENSOR_EDGE_RC, GPIO_IN);
     gpio_set_dir(IR_SENSOR_FC, GPIO_IN);
     gpio_set_dir(IR_SENSOR_BC, GPIO_IN);
 }

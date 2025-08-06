@@ -23,11 +23,12 @@ int main(void)
 void initModule(void)
 {
     init();
-    while(MOTOR_DES_FUNC != 'i' || MOTOR_DES_FUNC != 'I');
+    sendDataOverBT("Ready to receive commands");
+    while(MOTOR_DES_FUNC != 'i' && MOTOR_DES_FUNC != 'I');
+    sendDataOverBT("Initialization in progress...Please wait");
     blinkled(20,100);
-    sendDataOverBT("\nWelcome to PICO ROBO, Hope you enjoy playing ;-)");
-    sendDataOverUART("\nWelcome to PICO ROBO, Hope you enjoy playing ;-)");
-    sendDataOverBT("\nDefault mode set to manual");
+    sendDataOverBT("Welcome to PICO ROBO, Hope you enjoy playing ;-)");
+    sendDataOverBT("Default mode set to manual");
 }
 
 /**
@@ -35,9 +36,39 @@ void initModule(void)
  */
 void operation(void)
 {
+    MOTOR_DES_FUNC = '\0';
     toggleLed(LED_PIN);
     while(TRUE)
     {
+        if (MOTOR_DES_FUNC == 'M' || MOTOR_DES_FUNC == 'm')
+        {
+            if (OP_MODE != MANUAL)
+            {
+                OP_MODE = MANUAL;
+                MOTOR_DES_FUNC = '\0';
+                sendDataOverBT("\nMode changed to Manual");
+                blinkled(5,500);
+                sleep_ms(1000);
+            }
+            else
+            {
+                sendDataOverBT("\nAlready in Manual Mode");
+            }
+        }
+        else if (MOTOR_DES_FUNC == 'A' || MOTOR_DES_FUNC == 'a')
+        {
+            if (OP_MODE != AUTO)
+            {
+                OP_MODE = AUTO;
+                MOTOR_DES_FUNC = '\0';
+                sendDataOverBT("\nMode changed to Auto");
+                blinkled(5,500);
+            }
+            else
+            {
+                sendDataOverBT("\nAlready in Auto Mode");
+            }
+        }
         if (OP_MODE == MANUAL)
         {
             manMode();

@@ -18,6 +18,7 @@ void startMotors(void)
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
         }
+        sendDataOverBT("Moving Forward\n\r");
     }
     else
     {
@@ -43,6 +44,7 @@ void reverseMotors(void)
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
         }
+        sendDataOverBT("Moving Backward\n\r");
     }
     else
     {
@@ -68,6 +70,7 @@ void stopMotors(void)
         gpio_put(MOTOR_R_FWD,OFF);
         gpio_put(MOTOR_R_BWD,OFF);
         MOTOR_RUNNING_CAPA = MOTOR_OFF;
+        sendDataOverBT("Motors Stopped\n\r");
     }
     else
     {
@@ -93,6 +96,7 @@ void turnRight(void)
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
         }
+        sendDataOverBT("Turning Right\n\r");
     }
     else
     {
@@ -118,6 +122,7 @@ void turnLeft(void)
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
         }
+        sendDataOverBT("Turning Left\n\r");
     }
     else
     {
@@ -138,6 +143,7 @@ void emergencyBrakes(void)
         gpio_put(MOTOR_R_FWD,OFF);
         gpio_put(MOTOR_R_BWD,OFF);
         MOTOR_RUNNING_CAPA = MOTOR_OFF;
+        sendDataOverBT("Emergency Brakes Applied\n\r");
     }
     else
     {
@@ -179,7 +185,7 @@ void decreaseMotorSpeed(void)
     else
     {
         updateMotorSpeed(MOTOR_RUNNING_CAPA);
-        sendDataOverBT("Speed Updated!!");
+        sendDataOverBT("Speed Updated --!!");
     }
 }
 
@@ -199,7 +205,7 @@ void increaseMotorSpeed(void)
         else
         {
             updateMotorSpeed(MOTOR_RUNNING_CAPA);
-            sendDataOverBT("Speed Updated!!");
+            sendDataOverBT("Speed Updated ++!!");
         }
     }
     else

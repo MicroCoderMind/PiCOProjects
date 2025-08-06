@@ -36,9 +36,16 @@ void sendDataOverBT(const char * datatosend)
     uart_putc(UART2_ID,'\r');
 }
 
-void sendDataOverBTwithConversion(int datatosend)
+void sendDataOverBTwithINTConversion(int datatosend)
 {
     char buffer[10];
     sprintf(buffer, "%d", datatosend);
+    sendDataOverBT(buffer);
+}
+
+void sendDataOverBTwithFLOATConversion(float datatosend)
+{
+    char buffer[10];
+    sprintf(buffer, "%.0f", datatosend);
     sendDataOverBT(buffer);
 }

@@ -51,11 +51,13 @@
 
 #define IR_SENSOR_LFC 11
 #define IR_SENSOR_LBC 12
-#define USS_SENSOR_LC 13
+#define USS_SENSOR_TRIG_LC 26
+#define USS_SENSOR_EDGE_LC 22
 
-#define IR_SENSOR_RFC 26
+#define IR_SENSOR_RFC 13
 #define IR_SENSOR_RBC 27
-#define USS_SENSOR_RC 28
+#define USS_SENSOR_TRIG_RC 2
+#define USS_SENSOR_EDGE_RC 3
 
 #define IR_SENSOR_FC 16
 #define IR_SENSOR_BC 17

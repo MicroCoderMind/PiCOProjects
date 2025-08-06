@@ -3,5 +3,6 @@
 
 extern void sendDataOverUART(const char *);
 extern void sendDataOverBT(const char *);
-extern void sendDataOverBTwithConversion(int datatosend);
+extern void sendDataOverBTwithINTConversion(int datatosend);
+extern void sendDataOverBTwithFLOATConversion(float datatosend);
 #endif
