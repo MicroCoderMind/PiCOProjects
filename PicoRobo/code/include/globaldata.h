@@ -33,6 +33,34 @@
 #define UART2_TX_PIN 4
 #define UART2_RX_PIN 5
 
+
+
+#define MOTOR_L_EN 16
+#define MOTOR_R_EN 17
+
+#define MOTOR_L_FWD 21
+#define MOTOR_L_BWD 20
+#define MOTOR_R_FWD 19
+#define MOTOR_R_BWD 18
+
+
+#define USS_SENSOR_TRIG_LC 6
+#define USS_SENSOR_EDGE_LC 7
+
+#define USS_SENSOR_TRIG_RC 2
+#define USS_SENSOR_EDGE_RC 3
+
+#define IR_SENSOR_FRC 8
+#define IR_SENSOR_FC 9
+#define IR_SENSOR_FLC 10
+#define IR_SENSOR_RFCS 11
+#define IR_SENSOR_RRCS 12
+#define IR_SENSOR_LFCS 13
+#define IR_SENSOR_LRCS 14
+#define IR_SENSOR_RRC 15
+#define IR_SENSOR_RLC 22
+#define IR_SENSOR_RC 28
+
 #define MOTOR_L_SLICE pwm_gpio_to_slice_num(MOTOR_L_EN)
 #define MOTOR_R_SLICE pwm_gpio_to_slice_num(MOTOR_R_EN)
 #define LED_SLICE pwm_gpio_to_slice_num(LED_PIN)
@@ -40,28 +68,6 @@
 #define MOTOR_L_CHANNEL pwm_gpio_to_channel(MOTOR_L_EN)
 #define MOTOR_R_CHANNEL pwm_gpio_to_channel(MOTOR_R_EN)
 #define LED_CHANNEL pwm_gpio_to_channel(LED_PIN)
-
-#define MOTOR_L_EN 10
-#define MOTOR_R_EN 14
-
-#define MOTOR_L_FWD 21
-#define MOTOR_L_BWD 20
-#define MOTOR_R_FWD 19
-#define MOTOR_R_BWD 18
-
-#define IR_SENSOR_LFC 11
-#define IR_SENSOR_LBC 12
-#define USS_SENSOR_TRIG_LC 26
-#define USS_SENSOR_EDGE_LC 22
-
-#define IR_SENSOR_RFC 13
-#define IR_SENSOR_RBC 27
-#define USS_SENSOR_TRIG_RC 2
-#define USS_SENSOR_EDGE_RC 3
-
-#define IR_SENSOR_FC 16
-#define IR_SENSOR_BC 17
-
 #define PWM_MASK 32
 
 #define NORMAL_CAPA 7
