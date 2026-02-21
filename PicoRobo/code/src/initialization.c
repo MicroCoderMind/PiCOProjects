@@ -3,33 +3,65 @@
 void initMisc(void)
 {
     gpio_init(LED_PIN);
-    gpio_init(MOTOR_L_FWD);
-    gpio_init(MOTOR_L_BWD);
-    gpio_init(MOTOR_R_FWD);
-    gpio_init(MOTOR_R_BWD);
-    gpio_init(MOTOR_L_EN);
-    gpio_init(MOTOR_R_EN);
+    gpio_init(MOTOR_L_F_FWD);
+    gpio_init(MOTOR_L_F_BWD);
+    gpio_init(MOTOR_L_R_FWD);
+    gpio_init(MOTOR_L_R_BWD);
+    gpio_init(MOTOR_R_F_FWD);
+    gpio_init(MOTOR_R_F_BWD);
+    gpio_init(MOTOR_R_R_FWD);
+    gpio_init(MOTOR_R_R_BWD);
+
     gpio_set_dir(LED_PIN, GPIO_OUT);
-    gpio_set_dir(MOTOR_L_FWD, GPIO_OUT);
-    gpio_set_dir(MOTOR_L_BWD, GPIO_OUT);
-    gpio_set_dir(MOTOR_R_FWD, GPIO_OUT);
-    gpio_set_dir(MOTOR_R_BWD, GPIO_OUT);
-    gpio_set_dir(MOTOR_L_EN, GPIO_OUT);
-    gpio_set_dir(MOTOR_R_EN, GPIO_OUT);
+    gpio_set_dir(MOTOR_L_F_FWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_L_F_BWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_L_R_FWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_L_R_BWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_R_F_FWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_R_F_BWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_R_R_FWD, GPIO_OUT);
+    gpio_set_dir(MOTOR_R_R_BWD, GPIO_OUT);
+
+    // Safe startup state: all direction pins LOW
+    gpio_put(MOTOR_L_F_FWD, OFF);
+    gpio_put(MOTOR_L_F_BWD, OFF);
+    gpio_put(MOTOR_L_R_FWD, OFF);
+    gpio_put(MOTOR_L_R_BWD, OFF);
+    gpio_put(MOTOR_R_F_FWD, OFF);
+    gpio_put(MOTOR_R_F_BWD, OFF);
+    gpio_put(MOTOR_R_R_FWD, OFF);
+    gpio_put(MOTOR_R_R_BWD, OFF);
 }
 
 void initPWM(void)
 {
-    gpio_set_function(MOTOR_L_F_EN, GPIO_FUNC_PWM);   //Left Front
-    gpio_set_function(MOTOR_L_R_EN, GPIO_FUNC_PWM);   //Left Rear
-    gpio_set_function(MOTOR_R_F_EN, GPIO_FUNC_PWM);   //Right Front
-    gpio_set_function(MOTOR_R_R_EN, GPIO_FUNC_PWM);   //Right Rear
-    pwm_set_wrap(MOTOR_L_SLICE,10);
-    pwm_set_wrap(MOTOR_R_SLICE,10);
-    pwm_set_enabled(MOTOR_L_SLICE,1);
-    pwm_set_enabled(MOTOR_R_SLICE,1);
-}
+    gpio_set_function(MOTOR_L_F_EN, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_L_R_EN, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_R_F_EN, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_R_R_EN, GPIO_FUNC_PWM);
 
+    // Must set clkdiv BEFORE wrap and enable
+    pwm_set_clkdiv(MOTOR_L_F_SLICE, MOTOR_PWM_CLKDIV);
+    pwm_set_clkdiv(MOTOR_L_R_SLICE, MOTOR_PWM_CLKDIV);
+    pwm_set_clkdiv(MOTOR_R_F_SLICE, MOTOR_PWM_CLKDIV);
+    pwm_set_clkdiv(MOTOR_R_R_SLICE, MOTOR_PWM_CLKDIV);
+
+    pwm_set_wrap(MOTOR_L_F_SLICE, MOTOR_PWM_WRAP);
+    pwm_set_wrap(MOTOR_L_R_SLICE, MOTOR_PWM_WRAP);
+    pwm_set_wrap(MOTOR_R_F_SLICE, MOTOR_PWM_WRAP);
+    pwm_set_wrap(MOTOR_R_R_SLICE, MOTOR_PWM_WRAP);
+
+    // Zero duty before enabling
+    pwm_set_chan_level(MOTOR_L_F_SLICE, MOTOR_L_F_CHANNEL, 0);
+    pwm_set_chan_level(MOTOR_L_R_SLICE, MOTOR_L_R_CHANNEL, 0);
+    pwm_set_chan_level(MOTOR_R_F_SLICE, MOTOR_R_F_CHANNEL, 0);
+    pwm_set_chan_level(MOTOR_R_R_SLICE, MOTOR_R_R_CHANNEL, 0);
+
+    pwm_set_enabled(MOTOR_L_F_SLICE, true);
+    pwm_set_enabled(MOTOR_L_R_SLICE, true);
+    pwm_set_enabled(MOTOR_R_F_SLICE, true);
+    pwm_set_enabled(MOTOR_R_R_SLICE, true);
+}
 void initUartBT(void)
 {
     uart_init(UART2_ID, 2400);
@@ -78,26 +110,16 @@ void initSensors(void)
 		gpio_init(IR_SENSOR_FLC);
     gpio_init(USS_SENSOR_TRIG_LC);
     gpio_init(USS_SENSOR_EDGE_LC);
-    gpio_init(IR_SENSOR_RFCS);
-		gpio_init(IR_SENSOR_RRCS);
-		gpio_init(IR_SENSOR_LFCS);
-		gpio_init(IR_SENSOR_LRCS);
     gpio_init(IR_SENSOR_RRC);
 		gpio_init(IR_SENSOR_RLC);
-		gpio_init(IR_SENSOR_RC);
     gpio_init(USS_SENSOR_TRIG_RC);
     gpio_init(USS_SENSOR_EDGE_RC);
 
     gpio_set_dir(IR_SENSOR_FRC, GPIO_IN);
     gpio_set_dir(IR_SENSOR_FC, GPIO_IN);
 		gpio_set_dir(IR_SENSOR_FLC, GPIO_IN);
-    gpio_set_dir(IR_SENSOR_RFCS, GPIO_IN);
-	  gpio_set_dir(IR_SENSOR_RRCS, GPIO_IN);
-	  gpio_set_dir(IR_SENSOR_LFCS, GPIO_IN);
-		gpio_set_dir(IR_SENSOR_LRCS, GPIO_IN);
 	  gpio_set_dir(IR_SENSOR_RRC, GPIO_IN);
 	  gpio_set_dir(IR_SENSOR_RLC, GPIO_IN);
-	  gpio_set_dir(IR_SENSOR_RC, GPIO_IN);
     gpio_set_dir(USS_SENSOR_TRIG_LC, GPIO_OUT);
     gpio_set_dir(USS_SENSOR_EDGE_LC, GPIO_IN);
     gpio_set_dir(USS_SENSOR_TRIG_RC, GPIO_OUT);

@@ -61,7 +61,7 @@ void uartBTInterruptHandler(void)
     while (uart_is_readable(UART2_ID))
     {
         temp[0] = uart_getc(UART2_ID);
-        if (temp != '\0')
+        if (temp[0] != '\0')
         {
             MOTOR_DES_FUNC = temp[0];
             DATAINBUFFER = ON;

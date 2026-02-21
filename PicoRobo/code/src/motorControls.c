@@ -9,14 +9,20 @@ void startMotors(void)
     if (MOTOR_CURR_FUNC != 'F')
     {
         stopMotors();
-        gpio_put(MOTOR_R_FWD,ON);
-        gpio_put(MOTOR_R_BWD,OFF);
-        gpio_put(MOTOR_L_FWD,ON);
-        gpio_put(MOTOR_L_BWD,OFF);
-        for (level=0;level<=NORMAL_CAPA;level++)
+        gpio_put(MOTOR_R_F_FWD,ON);
+        gpio_put(MOTOR_R_F_BWD,OFF);
+        gpio_put(MOTOR_R_R_FWD,ON);
+        gpio_put(MOTOR_R_R_BWD,OFF);
+        gpio_put(MOTOR_L_F_FWD,ON);
+        gpio_put(MOTOR_L_F_BWD,OFF);
+        gpio_put(MOTOR_L_R_FWD,ON);
+        gpio_put(MOTOR_L_R_BWD,OFF);
+        for (level=0;level<=NORMAL_CAPA;)
         {
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
+            level+=100;
+            sleep_ms(20);
         }
         sendDataOverBT("Moving Forward\n\r");
     }
@@ -35,14 +41,19 @@ void reverseMotors(void)
     if (MOTOR_CURR_FUNC != 'B')
     {
         stopMotors();
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,ON);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,ON);
+        gpio_put(MOTOR_L_F_FWD,OFF);
+        gpio_put(MOTOR_L_F_BWD,ON);
+        gpio_put(MOTOR_L_R_FWD,OFF);
+        gpio_put(MOTOR_L_R_BWD,ON);
+        gpio_put(MOTOR_R_F_FWD,OFF);
+        gpio_put(MOTOR_R_F_BWD,ON);
+        gpio_put(MOTOR_R_R_FWD,OFF);
+        gpio_put(MOTOR_R_R_BWD,ON);
         for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
+            level+=100;
         }
         sendDataOverBT("Moving Backward\n\r");
     }
@@ -65,10 +76,14 @@ void stopMotors(void)
             updateMotorSpeed(level);
             sleep_ms(100);
         }
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,OFF);
+        gpio_put(MOTOR_L_F_FWD,OFF);
+        gpio_put(MOTOR_L_F_BWD,OFF);
+        gpio_put(MOTOR_L_R_FWD,OFF);
+        gpio_put(MOTOR_L_R_BWD,OFF);
+        gpio_put(MOTOR_R_F_FWD,OFF);
+        gpio_put(MOTOR_R_F_BWD,OFF);
+        gpio_put(MOTOR_R_R_FWD,OFF);
+        gpio_put(MOTOR_R_R_BWD,OFF);
         MOTOR_RUNNING_CAPA = MOTOR_OFF;
         sendDataOverBT("Motors Stopped\n\r");
     }
@@ -87,10 +102,14 @@ void turnRight(void)
     if (MOTOR_CURR_FUNC != 'R')
     {
         stopMotors();
-        gpio_put(MOTOR_L_FWD,ON);
-        gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,ON);
+        gpio_put(MOTOR_L_F_FWD,ON);
+        gpio_put(MOTOR_L_F_BWD,OFF);
+        gpio_put(MOTOR_L_R_FWD,OFF);
+        gpio_put(MOTOR_L_R_BWD,ON);
+        gpio_put(MOTOR_R_F_FWD,OFF);
+        gpio_put(MOTOR_R_F_BWD,ON);
+        gpio_put(MOTOR_R_R_FWD,ON);
+        gpio_put(MOTOR_R_R_BWD,OFF);
         for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
@@ -113,10 +132,14 @@ void turnLeft(void)
     if (MOTOR_CURR_FUNC != 'L')
     {
         stopMotors();
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,ON);
-        gpio_put(MOTOR_R_FWD,ON);
-        gpio_put(MOTOR_R_BWD,OFF);
+        gpio_put(MOTOR_L_F_FWD,OFF);
+        gpio_put(MOTOR_L_F_BWD,ON);
+        gpio_put(MOTOR_L_R_FWD,OFF);
+        gpio_put(MOTOR_L_R_BWD,ON);
+        gpio_put(MOTOR_R_F_FWD,ON);
+        gpio_put(MOTOR_R_F_BWD,OFF);
+        gpio_put(MOTOR_R_R_FWD,ON);
+        gpio_put(MOTOR_R_R_BWD,OFF);
         for (level=0;level<=NORMAL_CAPA;level++)
         {
             updateMotorSpeed(level);
@@ -138,10 +161,14 @@ void emergencyBrakes(void)
     if (MOTOR_CURR_FUNC != 'S')
     {
         updateMotorSpeed(MOTOR_OFF);
-        gpio_put(MOTOR_L_FWD,OFF);
-        gpio_put(MOTOR_L_BWD,OFF);
-        gpio_put(MOTOR_R_FWD,OFF);
-        gpio_put(MOTOR_R_BWD,OFF);
+        gpio_put(MOTOR_L_F_FWD,OFF);
+        gpio_put(MOTOR_L_F_BWD,OFF);
+        gpio_put(MOTOR_L_R_FWD,OFF);
+        gpio_put(MOTOR_L_R_BWD,OFF);
+        gpio_put(MOTOR_R_F_FWD,OFF);
+        gpio_put(MOTOR_R_F_BWD,OFF);
+        gpio_put(MOTOR_R_R_FWD,OFF);
+        gpio_put(MOTOR_R_R_BWD,OFF);
         MOTOR_RUNNING_CAPA = MOTOR_OFF;
         sendDataOverBT("Emergency Brakes Applied\n\r");
     }
@@ -157,8 +184,12 @@ void emergencyBrakes(void)
  */
 void updateMotorSpeed(int level)
 {
-    pwm_set_chan_level(MOTOR_L_SLICE, MOTOR_L_CHANNEL, level);
-    pwm_set_chan_level(MOTOR_R_SLICE, MOTOR_R_CHANNEL, level);
+    if (level < 0) level = 0;
+    if (level > MOTOR_PWM_WRAP) level = MOTOR_PWM_WRAP;
+    pwm_set_chan_level(MOTOR_L_F_SLICE, MOTOR_L_F_CHANNEL, level);
+    pwm_set_chan_level(MOTOR_L_R_SLICE, MOTOR_L_R_CHANNEL, level);
+    pwm_set_chan_level(MOTOR_R_F_SLICE, MOTOR_R_F_CHANNEL, level);
+    pwm_set_chan_level(MOTOR_R_R_SLICE, MOTOR_R_R_CHANNEL, level);
     sleep_ms(100);
 }
 

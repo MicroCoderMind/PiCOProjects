@@ -35,10 +35,10 @@
 
 
 
-#define MOTOR_L_F_EN 11
-#define MOTOR_L_R_EN 12
-#define MOTOR_R_F_EN 13
-#define MOTOR_R_R_EN 14
+#define MOTOR_L_F_EN 27
+#define MOTOR_L_R_EN 26
+#define MOTOR_R_F_EN 9
+#define MOTOR_R_R_EN 8
 
 
 #define MOTOR_L_F_FWD 15    //Left Front forward IN1
@@ -57,26 +57,37 @@
 #define USS_SENSOR_TRIG_RC 2
 #define USS_SENSOR_EDGE_RC 3
 
-#define IR_SENSOR_FRC 8
-#define IR_SENSOR_FC 9
-#define IR_SENSOR_FLC 10
-#define IR_SENSOR_RRC 15
-#define IR_SENSOR_RLC 22
-#define IR_SENSOR_RC 28
+#define IR_SENSOR_FRC 14
+#define IR_SENSOR_FC 28
 
-#define MOTOR_L_SLICE pwm_gpio_to_slice_num(MOTOR_L_EN)
-#define MOTOR_R_SLICE pwm_gpio_to_slice_num(MOTOR_R_EN)
+
+#define IR_SENSOR_FLC 12 //Actual
+#define IR_SENSOR_RRC 13 //Actual
+//#define IR_SENSOR_RC 9 //Actual
+#define IR_SENSOR_RLC 11 //Actual
+
+#define MOTOR_L_F_SLICE pwm_gpio_to_slice_num(MOTOR_L_F_EN)
+#define MOTOR_L_R_SLICE pwm_gpio_to_slice_num(MOTOR_L_R_EN)
+#define MOTOR_R_F_SLICE pwm_gpio_to_slice_num(MOTOR_R_F_EN)
+#define MOTOR_R_R_SLICE pwm_gpio_to_slice_num(MOTOR_R_R_EN)
 #define LED_SLICE pwm_gpio_to_slice_num(LED_PIN)
 
-#define MOTOR_L_CHANNEL pwm_gpio_to_channel(MOTOR_L_EN)
-#define MOTOR_R_CHANNEL pwm_gpio_to_channel(MOTOR_R_EN)
+#define MOTOR_L_F_CHANNEL pwm_gpio_to_channel(MOTOR_L_F_EN)
+#define MOTOR_L_R_CHANNEL pwm_gpio_to_channel(MOTOR_L_R_EN)
+#define MOTOR_R_F_CHANNEL pwm_gpio_to_channel(MOTOR_R_F_EN)
+#define MOTOR_R_R_CHANNEL pwm_gpio_to_channel(MOTOR_R_R_EN)
 #define LED_CHANNEL pwm_gpio_to_channel(LED_PIN)
 #define PWM_MASK 32
 
-#define NORMAL_CAPA 7
-#define FULL_CAPA 10
-#define CAPA_JUMP 0.5
+#define NORMAL_CAPA 700
+#define FULL_CAPA 1000
+#define CAPA_JUMP 50
 #define MOTOR_OFF 0
+
+// PWM configuration
+#define MOTOR_PWM_CLKDIV    125.0f    // 125MHz / 125 = 1MHz tick
+#define MOTOR_PWM_WRAP      1000      // 1MHz / 1000 = 1kHz PWM freq
+
 
 extern int MOTOR_RUNNING_CAPA;
 extern volatile char MOTOR_DES_FUNC;

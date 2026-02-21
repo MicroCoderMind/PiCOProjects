@@ -27,13 +27,11 @@ void sendDataOverBT(const char * datatosend)
     uint i;
     if (uart_is_writable(UART2_ID))
     {
-        for (i=0;i<strlen(datatosend);)
-        {
-            uart_putc(UART2_ID,datatosend[i++]);
-        }
+        uart_puts(UART2_ID,datatosend);
+        uart_puts(UART2_ID, "\r\n");
     }
-    uart_putc(UART2_ID,'\n');
-    uart_putc(UART2_ID,'\r');
+    while (uart_is_writable(UART2_ID) == false)
+        tight_loop_contents();
 }
 
 void sendDataOverBTwithINTConversion(int datatosend)
