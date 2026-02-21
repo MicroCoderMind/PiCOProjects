@@ -35,13 +35,20 @@
 
 
 
-#define MOTOR_L_EN 16
-#define MOTOR_R_EN 17
+#define MOTOR_L_F_EN 11
+#define MOTOR_L_R_EN 12
+#define MOTOR_R_F_EN 13
+#define MOTOR_R_R_EN 14
 
-#define MOTOR_L_FWD 21
-#define MOTOR_L_BWD 20
-#define MOTOR_R_FWD 19
-#define MOTOR_R_BWD 18
+
+#define MOTOR_L_F_FWD 15    //Left Front forward IN1
+#define MOTOR_L_F_BWD 16    //Left Front Backward IN2
+#define MOTOR_L_R_FWD 17    //Left Rear forward IN3
+#define MOTOR_L_R_BWD 18    //Left Rear backward IN4
+#define MOTOR_R_F_FWD 19    //Right Front forward IN1
+#define MOTOR_R_F_BWD 20    //Right Front Backward IN2
+#define MOTOR_R_R_FWD 21    //Right Rear forward IN3
+#define MOTOR_R_R_BWD 22    //Right Rear backward IN4
 
 
 #define USS_SENSOR_TRIG_LC 6
@@ -53,10 +60,6 @@
 #define IR_SENSOR_FRC 8
 #define IR_SENSOR_FC 9
 #define IR_SENSOR_FLC 10
-#define IR_SENSOR_RFCS 11
-#define IR_SENSOR_RRCS 12
-#define IR_SENSOR_LFCS 13
-#define IR_SENSOR_LRCS 14
 #define IR_SENSOR_RRC 15
 #define IR_SENSOR_RLC 22
 #define IR_SENSOR_RC 28

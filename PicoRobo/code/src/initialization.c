@@ -20,8 +20,10 @@ void initMisc(void)
 
 void initPWM(void)
 {
-    gpio_set_function(MOTOR_L_EN, GPIO_FUNC_PWM);
-    gpio_set_function(MOTOR_R_EN, GPIO_FUNC_PWM);
+    gpio_set_function(MOTOR_L_F_EN, GPIO_FUNC_PWM);   //Left Front
+    gpio_set_function(MOTOR_L_R_EN, GPIO_FUNC_PWM);   //Left Rear
+    gpio_set_function(MOTOR_R_F_EN, GPIO_FUNC_PWM);   //Right Front
+    gpio_set_function(MOTOR_R_R_EN, GPIO_FUNC_PWM);   //Right Rear
     pwm_set_wrap(MOTOR_L_SLICE,10);
     pwm_set_wrap(MOTOR_R_SLICE,10);
     pwm_set_enabled(MOTOR_L_SLICE,1);
