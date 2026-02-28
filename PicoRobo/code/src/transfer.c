@@ -9,13 +9,11 @@ void sendDataOverUART(const char * datatosend)
     uint i;
     if (uart_is_writable(UART1_ID))
     {
-        for (i=0;i<strlen(datatosend);)
-        {
-            uart_putc(UART1_ID,datatosend[i++]);
-        }
+        uart_puts(UART1_ID,datatosend);
+        uart_puts(UART1_ID, "\r\n");
     }
-    uart_putc(UART1_ID,'\n');
-    uart_putc(UART1_ID,'\r');
+    while (uart_is_writable(UART1_ID) == false)
+        tight_loop_contents();
 }
 
 /**

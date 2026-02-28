@@ -37,7 +37,7 @@
 
 #define MOTOR_L_F_EN 27
 #define MOTOR_L_R_EN 26
-#define MOTOR_R_F_EN 9
+#define MOTOR_R_F_EN 10
 #define MOTOR_R_R_EN 8
 
 
@@ -59,11 +59,11 @@
 
 #define IR_SENSOR_FRC 14
 #define IR_SENSOR_FC 28
-
-
 #define IR_SENSOR_FLC 12 //Actual
+
+
 #define IR_SENSOR_RRC 13 //Actual
-//#define IR_SENSOR_RC 9 //Actual
+#define IR_SENSOR_RC 9 //Actual
 #define IR_SENSOR_RLC 11 //Actual
 
 #define MOTOR_L_F_SLICE pwm_gpio_to_slice_num(MOTOR_L_F_EN)
@@ -96,6 +96,9 @@ extern char MOTOR_CURR_FUNC;
 extern volatile int DATAINBUFFER;
 extern int LED_STATUS;
 extern int OP_MODE;
+
+extern int ObDetectedFront;
+extern int ObDetectedRear;
 
 #endif
 /********************************End of File*******************************/

@@ -120,21 +120,42 @@ void autoMode(void)
     float distance_cm;
     while(MOTOR_DES_FUNC != 'M' && MOTOR_DES_FUNC != 'm')
     {
-        /*
         // @brief Check for obstacles using IR sensors
-        if (gpio_get(IR_SENSOR_FC) == 0) { // Assuming active-low output for obstacle detection
+        if (gpio_get(IR_SENSOR_FC) == 0 || gpio_get(IR_SENSOR_FLC) == 0 || gpio_get(IR_SENSOR_FRC) == 0) { // Assuming active-low output for obstacle detection
+            gpio_put(LED_PIN, ON);
             emergencyBrakes();
             MOTOR_CURR_FUNC = 'S';
             sendDataOverBTwithINTConversion(0);
-            sendDataOverUART("Obstacle detected in front, Stopping motors");
+            ObDetectedFront = ON;
+            //sendDataOverUART("Obstacle detected in front, Stopping motors");
         }
-        if (gpio_get(IR_SENSOR_LFC) == 0) { // Assuming active-low output for obstacle detection
-            toggleLed(LED_PIN);
-            sendDataOverBTwithINTConversion(1);
+        else
+        {
+            gpio_put(LED_PIN, OFF);
+            ObDetectedFront = OFF;
+        }
+        if (gpio_get(IR_SENSOR_RC) == 0 || gpio_get(IR_SENSOR_RLC) == 0 || gpio_get(IR_SENSOR_RRC) == 0) {
+            gpio_put(LED_PIN, ON);
+            emergencyBrakes();
+            MOTOR_CURR_FUNC = 'S';
+            sendDataOverBTwithINTConversion(0);
+            ObDetectedRear = ON;
+            //sendDataOverUART("Obstacle detected at rear, Stopping motors");
+        }
+        else
+        {
+            //gpio_put(LED_PIN, OFF);
+            ObDetectedRear = OFF;
+        }
+        if (ObDetectedFront == OFF && ObDetectedRear == OFF && MOTOR_CURR_FUNC == 'S')
+        {
+            gpio_put(LED_PIN, OFF);
+            startMotors();
+            MOTOR_CURR_FUNC = 'F';
         }
         sleep_ms(100); // Small delay
-        */
        // Trigger the sensor
+       /*
         gpio_put(USS_SENSOR_TRIG_RC, ON);
         sleep_us(10);
         gpio_put(USS_SENSOR_TRIG_RC, OFF);
@@ -162,6 +183,7 @@ void autoMode(void)
         sendDataOverBTwithFLOATConversion(distance_cm);
 
         sleep_ms(100); // Small delay before next measurement
+        */
     }
 
 }

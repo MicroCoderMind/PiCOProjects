@@ -49,11 +49,12 @@ void reverseMotors(void)
         gpio_put(MOTOR_R_F_BWD,ON);
         gpio_put(MOTOR_R_R_FWD,OFF);
         gpio_put(MOTOR_R_R_BWD,ON);
-        for (level=0;level<=NORMAL_CAPA;level++)
+        for (level=0;level<=NORMAL_CAPA;)
         {
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
             level+=100;
+            sleep_ms(20);
         }
         sendDataOverBT("Moving Backward\n\r");
     }
@@ -104,16 +105,18 @@ void turnRight(void)
         stopMotors();
         gpio_put(MOTOR_L_F_FWD,ON);
         gpio_put(MOTOR_L_F_BWD,OFF);
-        gpio_put(MOTOR_L_R_FWD,OFF);
-        gpio_put(MOTOR_L_R_BWD,ON);
+        gpio_put(MOTOR_L_R_FWD,ON);
+        gpio_put(MOTOR_L_R_BWD,OFF);
         gpio_put(MOTOR_R_F_FWD,OFF);
         gpio_put(MOTOR_R_F_BWD,ON);
-        gpio_put(MOTOR_R_R_FWD,ON);
-        gpio_put(MOTOR_R_R_BWD,OFF);
-        for (level=0;level<=NORMAL_CAPA;level++)
+        gpio_put(MOTOR_R_R_FWD,OFF);
+        gpio_put(MOTOR_R_R_BWD,ON);
+        for (level=0;level<=NORMAL_CAPA;)
         {
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
+            level+=100;
+            sleep_ms(20);
         }
         sendDataOverBT("Turning Right\n\r");
     }
@@ -140,10 +143,12 @@ void turnLeft(void)
         gpio_put(MOTOR_R_F_BWD,OFF);
         gpio_put(MOTOR_R_R_FWD,ON);
         gpio_put(MOTOR_R_R_BWD,OFF);
-        for (level=0;level<=NORMAL_CAPA;level++)
+        for (level=0;level<=NORMAL_CAPA;)
         {
             updateMotorSpeed(level);
             MOTOR_RUNNING_CAPA++;
+            level+=100;
+            sleep_ms(20);
         }
         sendDataOverBT("Turning Left\n\r");
     }
@@ -170,11 +175,11 @@ void emergencyBrakes(void)
         gpio_put(MOTOR_R_R_FWD,OFF);
         gpio_put(MOTOR_R_R_BWD,OFF);
         MOTOR_RUNNING_CAPA = MOTOR_OFF;
-        sendDataOverBT("Emergency Brakes Applied\n\r");
+        sendDataOverBT("Emergency Brakes Applied");
     }
     else
     {
-        sendDataOverBT("Already Stopped\n\r");
+        sendDataOverBT("Already Stopped");
     }
 }
 
@@ -215,7 +220,7 @@ void decreaseMotorSpeed(void)
     }
     else
     {
-        updateMotorSpeed(MOTOR_RUNNING_CAPA);
+        updateMotorSpeed(MOTOR_RUNNING_CAPA*100);
         sendDataOverBT("Speed Updated --!!");
     }
 }
@@ -235,13 +240,13 @@ void increaseMotorSpeed(void)
         }
         else
         {
-            updateMotorSpeed(MOTOR_RUNNING_CAPA);
+            updateMotorSpeed(MOTOR_RUNNING_CAPA*100);
             sendDataOverBT("Speed Updated ++!!");
         }
     }
     else
     {
-        updateMotorSpeed(MOTOR_RUNNING_CAPA);
+        updateMotorSpeed(MOTOR_RUNNING_CAPA*100);
         sendDataOverBT("Reached maximum speed!!");
     }
 }
